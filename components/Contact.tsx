@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { 
   Send, Mail, MessageCircle, MapPin, 
-  Linkedin, Twitter, Instagram, ArrowRight,
+  Linkedin, Github, Instagram, ArrowRight,
   Clock, ShieldCheck, Zap, UserCheck, CheckCircle,
   RefreshCw
 } from 'lucide-react';
@@ -53,25 +53,25 @@ export const Contact: React.FC = () => {
             </div>
 
             <div className="space-y-8">
-               <div className="flex items-center gap-8 group">
+               <a href="https://wa.me/573197368698" target="_blank" rel="noopener noreferrer" className="flex items-center gap-8 group">
                   <div className="w-16 h-16 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-purple group-hover:scale-110 group-hover:bg-brand-purple group-hover:text-white transition-all shadow-xl">
                      <MessageCircle size={32} />
                   </div>
                   <div>
                     <p className="text-[10px] font-black uppercase text-slate-500 tracking-[0.3em] mb-1">WhatsApp Direct</p>
-                    <p className="text-2xl font-display font-black text-white uppercase tracking-tight">+57 319 736 8698</p>
+                    <p className="text-2xl font-display font-black text-white uppercase tracking-tight group-hover:text-brand-purple transition-colors">+57 319 736 8698</p>
                   </div>
-               </div>
+               </a>
                
-               <div className="flex items-center gap-8 group">
+               <a href="mailto:john474nvallejo@gmail.com" className="flex items-center gap-8 group">
                   <div className="w-16 h-16 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-blue group-hover:scale-110 group-hover:bg-brand-blue group-hover:text-white transition-all shadow-xl">
                      <Mail size={32} />
                   </div>
                   <div>
                     <p className="text-[10px] font-black uppercase text-slate-500 tracking-[0.3em] mb-1">Corporate Email</p>
-                    <p className="text-2xl font-display font-black text-white uppercase tracking-tight">john474nvallejo@gmail.com</p>
+                    <p className="text-2xl font-display font-black text-white uppercase tracking-tight group-hover:text-brand-blue transition-colors">john474nvallejo@gmail.com</p>
                   </div>
-               </div>
+               </a>
 
                <div className="flex items-center gap-8 group">
                   <div className="w-16 h-16 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-emerald group-hover:scale-110 group-hover:bg-brand-emerald group-hover:text-white transition-all shadow-xl">
@@ -164,7 +164,6 @@ export const Contact: React.FC = () => {
                   <div className="relative z-10 flex items-center justify-center gap-6">
                     {status ? (
                        <>
-                         {/* Added missing icon here */}
                          <RefreshCw className="animate-spin" size={28} />
                          <span>{status}</span>
                        </>
@@ -181,7 +180,6 @@ export const Contact: React.FC = () => {
                     )}
                   </div>
                   
-                  {/* Shimmer effect for button */}
                   {!status && !isSent && (
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-purple/5 to-transparent skew-x-[-25deg] animate-shimmer"></div>
                   )}
@@ -199,13 +197,15 @@ export const Contact: React.FC = () => {
             {/* Social Dock */}
             <div className="mt-16 flex justify-center gap-4">
                {[
-                 { icon: <Linkedin size={24} />, color: 'hover:text-brand-blue', label: 'LinkedIn' },
-                 { icon: <Twitter size={24} />, color: 'hover:text-brand-cyan', label: 'Twitter' },
-                 { icon: <Instagram size={24} />, color: 'hover:text-brand-pink', label: 'Instagram' }
+                 { icon: <Linkedin size={24} />, color: 'hover:text-brand-blue', label: 'LinkedIn', url: 'https://www.linkedin.com/in/johnatan-vallejo-60938a190' },
+                 { icon: <Github size={24} />, color: 'hover:text-brand-cyan', label: 'GitHub', url: 'https://github.com/johnvll/hv' },
+                 { icon: <Instagram size={24} />, color: 'hover:text-brand-pink', label: 'Instagram', url: 'https://www.instagram.com/johnncloudy/' }
                ].map((social, i) => (
                  <a 
                   key={i} 
-                  href="#" 
+                  href={social.url} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
                   className={`p-6 glass-card rounded-3xl border-white/10 text-slate-500 ${social.color} transition-all duration-500 hover:-translate-y-2 hover:bg-white/5 hover:border-white/20`}
                   title={social.label}
                  >

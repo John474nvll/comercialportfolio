@@ -5,14 +5,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#020617">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Johnatan Vallejo Marulanda - Desarrollador Full Stack y Líder IT experto en IA, Machine Learning, React, Node.js y Arquitecturas Cloud. Soluciones digitales de alto impacto en Colombia.">
+  <meta name="keywords" content="Johnatan Vallejo, Fullstack Developer, Lider IT, AI Developer, Machine Learning, React, Node.js, SEO tecnico, Desarrollo Web Colombia">
+  <meta name="author" content="Johnatan Vallejo Marulanda">
+  
+  <meta property="og:title" content="Johnatan Digital | Fullstack Architect & IT Leader">
+  <meta property="og:description" content="Construyendo el futuro de la tecnología con arquitecturas escalables y soluciones de IA.">
+  <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/3665/3665923.png">
+  
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3665/3665923.png">
   
-  <title>Johnatan Digital | Fullstack & Growth Architect</title>
+  <title>Johnatan Vallejo | Master Fullstack & IT Leader</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -21,111 +26,133 @@
           fontFamily: {
             sans: ['Plus Jakarta Sans', 'sans-serif'],
             display: ['Outfit', 'sans-serif'],
+            accent: ['Space Grotesk', 'sans-serif'],
             mono: ['Fira Code', 'monospace'],
           },
           colors: {
             brand: {
-              purple: '#a855f7',
-              blue: '#3b82f6',
-              cyan: '#06b6d4',
-              pink: '#ec4899',
-              emerald: '#10b981',
+              vivid: '#FF0080',
+              electric: '#7928CA',
+              cyan: '#00DFD8',
+              blue: '#007CF0',
+              gold: '#FFFB7D',
+              emerald: '#00FF94',
               dark: '#020617',
-              slate: '#0f172a',
-              amber: '#f59e0b',
+              carbon: '#0a0a0a'
             }
           },
           animation: {
-            'shimmer': 'shimmer 3s infinite linear',
+            'gradient-xy': 'gradient-xy 15s ease infinite',
+            'pulse-glow': 'pulse-glow 6s ease-in-out infinite',
+            'scanline': 'scanline 8s linear infinite',
             'float': 'float 6s ease-in-out infinite',
-            'spin-slow': 'spin 12s linear infinite',
-            'pulse-soft': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
           },
           keyframes: {
-            shimmer: {
-              '0%': { backgroundPosition: '-200% 0' },
-              '100%': { backgroundPosition: '200% 0' },
+            'gradient-xy': {
+              '0%, 100%': { 'background-size': '400% 400%', 'background-position': 'left center' },
+              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+            },
+            'pulse-glow': {
+              '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+              '50%': { opacity: '0.7', transform: 'scale(1.1)' },
+            },
+            'scanline': {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(100%)' },
             },
             float: {
-              '0%, 100%': { transform: 'translateY(0) scale(1)' },
-              '50%': { transform: 'translateY(-20px) scale(1.02)' },
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
             }
           }
         }
       }
     }
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Outfit:wght@400;700;900&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Outfit:wght@400;700;900&family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --safe-area-inset-bottom: env(safe-area-inset-bottom);
-    }
-    * { -webkit-tap-highlight-color: transparent; }
-    body {
-      scroll-behavior: smooth;
-      background-color: #020617;
-      color: #f8fafc;
-      overflow-x: hidden;
-      user-select: none;
-      -webkit-font-smoothing: antialiased;
+    :root { --safe-area-inset-bottom: env(safe-area-inset-bottom); }
+    body { 
+      background: #020617; 
+      color: #f8fafc; 
+      overflow-x: hidden; 
+      -webkit-font-smoothing: antialiased; 
     }
     
-    .bg-carbon {
+    .hd-bg { 
+      position: fixed; 
+      inset: 0; 
+      z-index: -1; 
       background-color: #020617;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 24px 24px;
+      overflow: hidden;
+    }
+    
+    .hd-mesh { 
+      position: absolute; 
+      inset: -50%; 
+      background-image: 
+        radial-gradient(at 20% 30%, hsla(253,16%,7%,1) 0, transparent 50%), 
+        radial-gradient(at 80% 20%, hsla(339,49%,30%,1) 0, transparent 40%), 
+        radial-gradient(at 40% 80%, hsla(180,100%,10%,1) 0, transparent 50%), 
+        radial-gradient(at 10% 90%, hsla(280,100%,15%,1) 0, transparent 40%),
+        radial-gradient(at 90% 90%, hsla(220,100%,10%,1) 0, transparent 50%);
+      filter: blur(100px); 
+      opacity: 0.8; 
+      animation: gradient-xy 20s ease-in-out infinite;
     }
 
-    .glass-card {
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(40px);
-      -webkit-backdrop-filter: blur(40px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .hd-noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.03;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/baseFilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .glass-morphism { 
+      background: rgba(15, 23, 42, 0.4); 
+      backdrop-filter: blur(32px); 
+      -webkit-backdrop-filter: blur(32px);
+      border: 1px solid rgba(255, 255, 255, 0.08); 
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     }
 
+    .text-glow {
+      text-shadow: 0 0 20px rgba(0, 223, 216, 0.3);
+    }
+
     .gradient-text-vibrant {
-      background: linear-gradient(135deg, #a855f7, #3b82f6, #06b6d4, #ec4899);
+      background: linear-gradient(135deg, #007CF0 0%, #00DFD8 50%, #FF0080 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-size: 200% auto;
-      animation: textFlow 4s linear infinite;
+      animation: gradient-xy 5s linear infinite;
     }
 
-    @keyframes textFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
+    .border-glow-hover:hover {
+      border-color: rgba(0, 223, 216, 0.5);
+      box-shadow: 0 0 30px rgba(0, 223, 216, 0.2);
     }
-
-    .section-wrapper {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Scrollbar minimal */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #020617; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
-
-    /* Fix for iOS bottom bar */
-    .pb-safe { padding-bottom: calc(2rem + var(--safe-area-inset-bottom)); }
   </style>
   <script type="importmap">
   {
     "imports": {
-      "react-dom": "https://esm.sh/react-dom@18.2.0",
-      "react-dom/": "https://esm.sh/react-dom@18.2.0/",
-      "react": "https://esm.sh/react@18.2.0",
-      "react/": "https://esm.sh/react@18.2.0/",
+      "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+      "react/": "https://esm.sh/react@^19.2.3/",
+      "react": "https://esm.sh/react@^19.2.3",
       "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
-      "lucide-react": "https://esm.sh/lucide-react@0.344.0"
+      "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
     }
   }
   </script>
 </head>
-<body class="bg-carbon relative">
+<body class="relative min-h-screen">
+  <div class="hd-bg">
+    <div class="hd-mesh"></div>
+    <div class="hd-noise"></div>
+  </div>
+  <div class="scanline"></div>
   <div id="root"></div>
 </body>
 </html>

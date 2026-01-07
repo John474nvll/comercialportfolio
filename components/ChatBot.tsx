@@ -1,15 +1,28 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { getGeminiResponse } from '../services/gemini';
+import { getGeminiChatSession } from '../services/gemini';
+import { MessageCircle, X, Send, Bot, User, Zap, Share2, Database } from 'lucide-react';
+import { Order } from '../types';
 
-export const ChatBot: React.FC = () => {
+interface ChatBotProps {
+  onOrderGenerated?: (order: Order) => void;
+}
+
+export const ChatBot: React.FC<ChatBotProps> = ({ onOrderGenerated }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<{ role: 'user' | 'bot'; text: string }[]>([
-    { role: 'bot', text: 'Hola! Soy el asistente de Johnatan. ¿En qué tipo de solución digital estás interesado hoy?' }
+    { role: 'bot', text: 'Sistemas activos. Soy Nexus, el arquitecto de ventas de Johnatan Vallejo. ¿Qué ecosistema digital deseas escalar hoy?' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const chatSessionRef = useRef<any>(null);
+
+  useEffect(() => {
+    if (isOpen && !chatSessionRef.current) {
+      chatSessionRef.current = getGeminiChatSession();
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -17,84 +30,82 @@ export const ChatBot: React.FC = () => {
     }
   }, [messages, isLoading]);
 
+  const parseOrder = (text: string): Order | null => {
+    try {
+      if (!text.includes('[RESUMEN DE PEDIDO]')) return null;
+      const lines = text.split('\n');
+      return {
+        id: 'ORD-' + Math.floor(Math.random() * 9000),
+        clientName: lines.find(l => l.includes('Cliente:'))?.split(':')[1].trim() || 'Desconocido',
+        service: lines.find(l => l.includes('Interés:'))?.split(':')[1].trim() || 'Servicio General',
+        budget: lines.find(l => l.includes('Presupuesto:'))?.split(':')[1].trim() || 'Por definir',
+        priority: (lines.find(l => l.includes('Prioridad:'))?.split(':')[1].trim() || 'Media') as any,
+        objective: lines.find(l => l.includes('Objetivo:'))?.split(':')[1].trim() || 'Sin descripción',
+        date: new Date().toLocaleDateString(),
+        status: 'Lead'
+      };
+    } catch (e) { return null; }
+  };
+
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
-
     const userMsg = input.trim();
     setInput('');
     setMessages(prev => [...prev, { role: 'user', text: userMsg }]);
     setIsLoading(true);
 
     try {
-      const botText = await getGeminiResponse(userMsg);
-      setMessages(prev => [...prev, { role: 'bot', text: botText || 'Lo siento, no pude procesar eso.' }]);
+      const result = await chatSessionRef.current.sendMessage({ message: userMsg });
+      setMessages(prev => [...prev, { role: 'bot', text: result.text }]);
     } catch (error) {
-      setMessages(prev => [...prev, { role: 'bot', text: 'Hubo un error al conectar con el asistente.' }]);
+      setMessages(prev => [...prev, { role: 'bot', text: 'Error de enlace neuronal.' }]);
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[100]">
+    <div className="fixed bottom-8 right-8 z-[100]">
       {isOpen ? (
-        <div className="w-[90vw] sm:w-[380px] h-[500px] glass rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-purple-500/30 animate-in fade-in slide-in-from-bottom-4 duration-300">
-          <div className="p-4 bg-purple-600 flex justify-between items-center">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold">🤖</div>
-              <span className="text-white font-bold">Asistente Digital</span>
+        <div className="w-[90vw] sm:w-[420px] h-[650px] glass-card rounded-[40px] overflow-hidden flex flex-col shadow-3xl border-brand-purple/30 animate-in fade-in slide-in-from-bottom-8 duration-500">
+          <div className="p-6 bg-gradient-to-r from-brand-purple to-brand-cyan flex justify-between items-center relative">
+            <div className="flex items-center gap-4">
+              <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><Bot className="text-white" size={20} /></div>
+              <span className="text-white font-display font-black uppercase text-sm">Nexus Sales AI</span>
             </div>
-            <button onClick={() => setIsOpen(false)} className="text-white/80 hover:text-white">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
+            <button onClick={() => setIsOpen(false)} className="text-white/60 hover:text-white transition-colors"><X size={24} /></button>
           </div>
 
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-950/40">
-            {messages.map((m, i) => (
-              <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[80%] p-3 rounded-2xl text-sm ${
-                  m.role === 'user' 
-                  ? 'bg-purple-600 text-white rounded-tr-none' 
-                  : 'glass text-slate-200 rounded-tl-none'
-                }`}>
-                  {m.text}
+          <div ref={scrollRef} className="flex-1 overflow-y-auto p-6 space-y-6 bg-brand-dark/95 custom-scrollbar">
+            {messages.map((m, i) => {
+              const orderData = parseOrder(m.text);
+              return (
+                <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div className={`p-5 rounded-[28px] text-[13px] leading-relaxed max-w-[85%] ${m.role === 'user' ? 'bg-brand-purple text-white rounded-tr-none' : 'bg-white/5 border border-white/10 text-slate-200 rounded-tl-none'}`}>
+                    {m.text}
+                    {orderData && (
+                      <div className="mt-4 flex flex-col gap-3">
+                        <button onClick={() => onOrderGenerated?.(orderData)} className="w-full py-3 bg-brand-cyan text-brand-dark rounded-xl font-black text-[10px] uppercase tracking-widest flex items-center justify-center gap-2 hover:scale-105 transition-all">
+                          <Database size={14} /> Registrar en Dashboard
+                        </button>
+                        <button onClick={() => window.open(`https://wa.me/573197368698?text=${encodeURIComponent(m.text)}`)} className="w-full py-3 bg-brand-emerald text-brand-dark rounded-xl font-black text-[10px] uppercase tracking-widest flex items-center justify-center gap-2 hover:scale-105 transition-all">
+                          <Share2 size={14} /> Despachar WhatsApp
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
-            {isLoading && (
-              <div className="flex justify-start">
-                <div className="glass p-3 rounded-2xl text-slate-400 animate-pulse text-xs">
-                  Escribiendo respuesta...
-                </div>
-              </div>
-            )}
+              );
+            })}
           </div>
 
-          <div className="p-4 bg-slate-900 border-t border-slate-800 flex gap-2">
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-              placeholder="Escribe tu duda..."
-              className="flex-1 bg-slate-800 border-none rounded-xl px-4 py-2 text-white text-sm focus:ring-1 focus:ring-purple-500 outline-none"
-            />
-            <button 
-              onClick={handleSend}
-              className="p-2 bg-purple-600 rounded-xl text-white hover:bg-purple-500 transition-colors disabled:opacity-50"
-              disabled={isLoading}
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </button>
+          <div className="p-6 bg-brand-dark border-t border-white/10 flex gap-3">
+            <input type="text" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleSend()} placeholder="Escribe tu requerimiento..." className="flex-1 bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white text-sm focus:border-brand-purple outline-none" />
+            <button onClick={handleSend} disabled={isLoading || !input.trim()} className="w-14 h-14 bg-brand-purple rounded-2xl flex items-center justify-center text-white"><Send size={20} /></button>
           </div>
         </div>
       ) : (
-        <button 
-          onClick={() => setIsOpen(true)}
-          className="w-16 h-16 rounded-full bg-purple-600 flex items-center justify-center text-white shadow-2xl hover:scale-110 active:scale-95 transition-all glow-purple animate-bounce"
-        >
-          <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-        </button>
+        <button onClick={() => setIsOpen(true)} className="w-20 h-20 rounded-[30px] bg-gradient-to-br from-brand-purple to-brand-blue flex items-center justify-center text-white shadow-3xl animate-float"><MessageCircle size={32} /></button>
       )}
     </div>
   );

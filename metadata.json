@@ -1,6 +1,19 @@
 {
-  "name": "DigitalSolutionPro",
-  "description": "Enterprise-grade digital solutions architecture by Johnatan Vallejo.",
+  "name": "Johnatan Digital Architect",
+  "short_name": "JV Digital",
+  "description": "High Performance Software Engineering & Growth Ecosytems by Johnatan Vallejo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3665/3665923.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
   "requestFramePermissions": [
     "camera",
     "microphone",

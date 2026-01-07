@@ -1,31 +1,28 @@
 
-# 🔥 DIGITAL SOLUTION - ENTERPRISE ECOSYSTEM
+# 🔥 NEXUS SALES ARCHITECT - ENTERPRISE ECOSYSTEM
 
 **👨‍💻 Desarrollador:** Johnatan Vallejo Marulanda  
-**🚀 Misión:** Transformar ambiciones complejas en arquitecturas digitales de alto rendimiento.
+**🚀 Misión:** Ingeniería de Crecimiento y Arquitecturas de Alto Rendimiento.
 
-## 🛠 Tech Stack
-- **Frontend:** React 18 + Tailwind CSS + Vite
-- **AI:** Google Gemini API (Asistente Integrado)
-- **Icons:** Lucide React
-- **PWA:** Soporte nativo para instalación móvil
-- **Estética:** Carbon / Glassmorphism / Cyberpunk 2025
+## 💼 El Ecosistema Nexus
+Este no es solo un portafolio; es una **máquina de ventas y gestión automatizada** diseñada para captar, cualificar y facturar proyectos digitales en tiempo real.
 
-## 💼 Módulos Principales
-1. **Financial Hub:** Gestión de ingresos, recibos y transacciones.
-2. **Growth Engine:** Cotizador inteligente de presupuestos basado en servicios 360°.
-3. **AI Assistant:** Bot entrenado para resolver dudas sobre servicios de Marketing, SEO y Desarrollo.
-4. **Service Gateway:** Integración con PayPal, Wompi, Binance y Nequi.
+### 🛠 Tech Stack Master
+- **Core:** React 19 + TypeScript + Vite.
+- **Inteligencia:** Google Gemini 3 Flash (Nexus AI) entrenado para el cierre de ventas y filtrado de leads.
+- **Diseño:** Carbon Design Language / Glassmorphism V4 / Ultra-High Fidelity UI.
+- **Sistemas:** Facturación integrada, Gestión de Pedidos y Ecosistema de Pagos Multi-Protocolo.
 
-## 🔐 Acceso Admin
+## 🚀 Funcionalidades Clave
+1. **Nexus Sales Agent:** Bot de IA que conversa, cotiza y genera un `Technical Brief` del pedido.
+2. **Lead Management & Billing:** Dashboard administrativo donde aterrizan las órdenes inyectadas por la IA para su facturación inmediata.
+3. **SEO Core Hub:** Tarjetas de servicio optimizadas con reseñas verificadas y métricas de rendimiento Lighthouse.
+4. **Architecture Detailed View:** Navegación circular con sugerencias inteligentes para aumentar el engagement.
+
+## 🔐 Acceso al Master Panel
+Para gestionar servicios, pagos y ver pedidos:
 - **Correo:** `john474nvallejo@gmail.com`
-- **Pass:** `admin2025` (Entorno de desarrollo)
-
-## 📦 Instalación
-1. Clonar repositorio.
-2. `npm install`
-3. Configurar `.env` con `API_KEY` para Gemini.
-4. `npm start`
+- **Pass:** `admin2025`
 
 ---
-© 2025 Johnatan Vallejo Architect. High Performance Engineering.
+© 2026 Johnatan Vallejo Architect. High Performance Engineering.
