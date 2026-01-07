@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { ArrowUpRight, Search, BarChart4, MessageSquareCode, Globe2, ShoppingBag, Database, Zap, Cpu, Star } from 'lucide-react';
 import { ModuleData, Service } from '../types';
@@ -30,14 +29,14 @@ export const Services: React.FC<ServicesProps> = ({ services, onSelectModule }) 
       <div className="section-wrapper">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-end mb-32">
           <div className="space-y-6 animate-slide-up">
-            <h2 className="text-[11px] font-black text-brand-emerald uppercase tracking-[1em]">Universal Node Services</h2>
+            <h2 className="text-[11px] font-black text-brand-emerald uppercase tracking-[1em]">Universal Business Technology</h2>
             <h3 className="text-7xl md:text-9xl font-display font-black text-white leading-[0.85] uppercase tracking-tighter">
               Business<br />
               <span className="gradient-text-vibrant italic">Solutions</span>
             </h3>
           </div>
           <p className="text-slate-400 max-w-lg font-medium text-xl leading-relaxed border-l-2 border-brand-emerald/30 pl-10 mb-2 font-accent opacity-80 animate-slide-up [animation-delay:200ms]">
-            Arquitecturas orquestadas por Universal Business Technology para la máxima rentabilidad y escalabilidad en la era de la IA.
+            Arquitecturas orquestadas para la máxima rentabilidad y escalabilidad. Ingeniería de alto impacto diseñada en Medellín por Johnatan Vallejo.
           </p>
         </div>
 

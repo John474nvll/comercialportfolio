@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
@@ -7,9 +6,9 @@
   <meta name="theme-color" content="#020617">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Nexus Sales AI">
+  <meta name="apple-mobile-web-app-title" content="Universal Tech AI">
   
-  <title>Johnatan Vallejo | Nexus Master Architect</title>
+  <title>Johnatan Vallejo | Universal Business Technology Architect</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -44,6 +43,7 @@
             'border-flow': 'border-flow 4s linear infinite',
             'slide-up': 'slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
             'slide-in-right': 'slide-in-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'shimmer': 'shimmer 3s linear infinite',
           },
           keyframes: {
             'gradient-xy': {
@@ -69,6 +69,10 @@
             'slide-in-right': {
               '0%': { transform: 'translateX(40px)', opacity: '0' },
               '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+            'shimmer': {
+              '0%': { 'background-position': '-200% 0' },
+              '100%': { 'background-position': '200% 0' }
             }
           }
         }
@@ -79,7 +83,6 @@
   <style>
     body { background: #020617; color: #f8fafc; overflow-x: hidden; scroll-behavior: smooth; }
     
-    /* Reveal on Scroll Effects */
     .reveal {
       opacity: 0;
       transform: translateY(30px);
@@ -98,7 +101,6 @@
       overflow: hidden;
     }
 
-    /* Fruit Neon Borders */
     .neon-border-pina { border: 2px solid #FFFB7D; box-shadow: 0 0 25px rgba(255, 251, 125, 0.3); }
     .neon-border-kiwi { border: 2px solid #00FF94; box-shadow: 0 0 25px rgba(0, 255, 148, 0.3); }
     .neon-border-limon { border: 2px solid #A4FF00; box-shadow: 0 0 25px rgba(164, 255, 0, 0.3); }
@@ -107,19 +109,25 @@
     .neon-border-cian { border: 2px solid #00DFD8; box-shadow: 0 0 25px rgba(0, 223, 216, 0.3); }
     .neon-border-magenta { border: 2px solid #FF0080; box-shadow: 0 0 25px rgba(255, 0, 128, 0.3); }
 
-    /* Custom Textures */
     .tex-matrix-gold {
       background-image: linear-gradient(rgba(255, 251, 125, 0.03) 1px, transparent 1px);
       background-size: 100% 4px;
     }
 
-    /* Slide Transition for Components */
     .section-enter {
       animation: slide-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-thumb { background: #00DFD8; border-radius: 10px; }
+
+    .perspective-2000 { perspective: 2000px; }
+    .translate-z-0 { transform: translateZ(0); }
+    .animate-shimmer {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+    }
   </style>
 <script type="importmap">
 {
@@ -137,7 +145,6 @@
   <div id="root"></div>
 
   <script>
-    // Handle scroll reveals
     window.addEventListener('scroll', () => {
       const reveals = document.querySelectorAll('.reveal');
       reveals.forEach(reveal => {

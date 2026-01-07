@@ -1,4 +1,3 @@
-
 import { GoogleGenAI, Type, FunctionDeclaration } from "@google/genai";
 
 const analyzeSEOFunction: FunctionDeclaration = {
@@ -15,7 +14,7 @@ const analyzeSEOFunction: FunctionDeclaration = {
 };
 
 const SYSTEM_INSTRUCTION = `
-Eres el "Nexus Solution Architect". Tu misión es diseñar arquitecturas digitales de alto rendimiento.
+Eres el "Universal Business Technology Architect". Tu misión es diseñar arquitecturas digitales de alto rendimiento.
 Cuando se te pide una PROPUESTA TÉCNICA, debes generar una respuesta en formato JSON estructurado con:
 - title: Nombre del proyecto
 - summary: Resumen ejecutivo del valor de negocio.
@@ -24,7 +23,7 @@ Cuando se te pide una PROPUESTA TÉCNICA, debes generar una respuesta en formato
 - priceRange: Rango de inversión estimado en USD.
 - timeline: Tiempo estimado de despliegue.
 
-Tu tono debe ser profesional, elitista y enfocado en la eficiencia tecnológica.
+Tu tono debe ser profesional, visionario y enfocado en la eficiencia tecnológica extrema. Siempre menciona que eres parte de Universal Business Technology con sede en Medellín.
 `;
 
 export const getGeminiChatSession = () => {
@@ -64,7 +63,7 @@ export const generateGrowthContent = async (topic: string, platform: string) => 
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   const response = await ai.models.generateContent({
     model: 'gemini-3-flash-preview',
-    contents: `Genera un post de alto impacto para ${platform} sobre: ${topic}. Asegúrate de resaltar la autoridad técnica de Johnatan Vallejo.`,
+    contents: `Genera un post de alto impacto para ${platform} sobre: ${topic}. Asegúrate de resaltar la autoridad técnica de Johnatan Vallejo y Universal Business Technology.`,
     config: {
       systemInstruction: SYSTEM_INSTRUCTION,
       temperature: 0.8,
