@@ -41,13 +41,6 @@ export interface Service {
   image: string;
 }
 
-export interface DesignService {
-  title: string;
-  category: string;
-  image: string;
-  tags: string[];
-}
-
 export interface Project {
   id: string;
   name: string;
@@ -58,11 +51,43 @@ export interface Project {
   stats?: { label: string; value: string }[];
 }
 
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  content: string;
+  rating: number;
+  avatar: string;
+  country: string;
+  flagUrl: string;
+}
+
 export interface PaymentConfig {
   nequiKey: string;
   paypalLink: string;
   binanceId: string;
   nubankAccount: string;
+  stripeKey: string;
+  mercadopagoLink: string;
+}
+
+export interface SiteConfig {
+  siteTitle: string;
+  heroText: string;
+  accentColor: string;
+  brandName: string;
+  footerText: string;
+}
+
+export interface SubPage {
+  id: string;
+  slug: string;
+  title: string;
+  sections: {
+    type: 'hero' | 'text' | 'image' | 'services' | 'contact';
+    content: any;
+  }[];
 }
 
 export interface SEOData {
@@ -101,7 +126,7 @@ export interface Order {
   status: 'Lead' | 'Cotizado' | 'Facturado' | 'Finalizado';
 }
 
-export type AppView = 'landing' | 'dashboard' | 'module';
+export type AppView = 'landing' | 'dashboard' | 'module' | 'subpage';
 
 export interface ModuleData {
   type: 'service' | 'project';
@@ -111,4 +136,12 @@ export interface ModuleData {
   image: string;
   details?: string[];
   link?: string;
+}
+
+// Added missing DesignService interface used in components/Design.tsx
+export interface DesignService {
+  title: string;
+  category: string;
+  image: string;
+  tags: string[];
 }

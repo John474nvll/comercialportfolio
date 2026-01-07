@@ -5,6 +5,7 @@ import { Hero } from './components/Hero';
 import { Services } from './components/Services';
 import { Projects } from './components/Projects';
 import { CV } from './components/CV';
+import { Testimonials } from './components/Testimonials';
 import { Quotation } from './components/Quotation';
 import { Payments } from './components/Payments';
 import { Contact } from './components/Contact';
@@ -12,42 +13,65 @@ import { ChatBot } from './components/ChatBot';
 import { Dashboard } from './components/Dashboard';
 import { AuthModal } from './components/AuthModal';
 import { ModuleDetail } from './components/ModuleDetail';
-import { User, AppView, ModuleData, HeroSlide, Service, Project, PaymentConfig, ExperienceRecord, EducationRecord, Certification, Order } from './types';
-import { Github, Linkedin, Instagram } from 'lucide-react';
+import { User, AppView, ModuleData, HeroSlide, Service, Project, PaymentConfig, ExperienceRecord, Order, SiteConfig, SubPage } from './types';
+import { Github, Linkedin, Instagram, MessageCircle, Moon, Sun, ArrowLeft } from 'lucide-react';
 
 const DEFAULT_HERO: HeroSlide[] = [
-  { id: '1', src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072', tag: 'UNIVERSAL MASTER ARCHITECT', title: 'Johnatan Vallejo', desc: 'Ingeniería de alto rendimiento. Desarrollador Full Stack & Líder IT orquestando el futuro digital desde Medellín para el mundo.', color: 'brand-cyan' },
-  { id: '2', src: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070', tag: 'UNIVERSAL CORE AI', title: 'Intelligent Systems', desc: 'Universal Business Technology: Ecosistemas que aprenden y escalan. Integración nativa de LLMs para automatización total.', color: 'brand-vivid' },
+  { id: '1', src: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=2072&auto=format&fit=crop', tag: 'UNIVERSAL MASTER ARCHITECT', title: 'Johnatan Vallejo', desc: 'Orquestando el futuro digital desde Medellín para el cosmos. Ingeniería de alto rendimiento en la era de la Singularidad.', color: 'brand-cyan' },
+  { id: '2', src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop', tag: 'UNIVERSAL CORE AI', title: 'Intelligent Systems', desc: 'Universal Business Technology: Ecosistemas intergalácticos que aprenden, escalan y dominan el flujo de datos global.', color: 'brand-vivid' },
 ];
 
 const App: React.FC = () => {
   const [view, setView] = useState<AppView>('landing');
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [activeModule, setActiveModule] = useState<ModuleData | null>(null);
+  const [activeSubPage, setActiveSubPage] = useState<SubPage | null>(null);
   const [showAuth, setShowAuth] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [visitorHistory, setVisitorHistory] = useState<any[]>([]);
   
+  const [siteConfig, setSiteConfig] = useState<SiteConfig>(() => {
+    const saved = localStorage.getItem('universal_site_config');
+    return saved ? JSON.parse(saved) : {
+      siteTitle: 'Johnatan Vallejo | Master Architect',
+      heroText: 'Orquestando el futuro digital desde Medellín para el cosmos. Ingeniería de alto rendimiento.',
+      accentColor: '#00DFD8',
+      brandName: 'Universal Business Tech',
+      footerText: '© 2025 UNIVERSAL BUSINESS TECHNOLOGY. ALL RIGHTS RESERVED.'
+    };
+  });
+
   const [heroSlides] = useState<HeroSlide[]>(DEFAULT_HERO);
   const [servicesData, setServicesData] = useState<Service[]>([]);
   const [projectsData, setProjectsData] = useState<Project[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
-  const [paymentConfig, setPaymentConfig] = useState<PaymentConfig>({
-    nequiKey: '3197368698',
-    paypalLink: 'https://paypal.me/johnatandeveloper',
-    binanceId: '721869741',
-    nubankAccount: '50822348'
+  const [paymentConfig, setPaymentConfig] = useState<PaymentConfig>(() => {
+    const saved = localStorage.getItem('universal_payment_config');
+    return saved ? JSON.parse(saved) : {
+      nequiKey: '3197368698',
+      paypalLink: 'https://paypal.me/johnatandeveloper',
+      binanceId: '721869741',
+      nubankAccount: '50822348',
+      stripeKey: '',
+      mercadopagoLink: ''
+    };
   });
 
   useEffect(() => {
-    // Auth Persist
+    document.documentElement.className = theme;
+    localStorage.setItem('universal_theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('universal_theme') as 'dark' | 'light';
+    if (savedTheme) setTheme(savedTheme);
+
     const savedUser = localStorage.getItem('universal_user');
     if (savedUser) setUser(JSON.parse(savedUser));
 
-    // Data Load
     const savedOrders = localStorage.getItem('universal_orders');
     if (savedOrders) setOrders(JSON.parse(savedOrders));
 
-    // Visitor Tracker
     const history = JSON.parse(localStorage.getItem('universal_visitors') || '[]');
     const newVisit = {
       id: Date.now(),
@@ -56,21 +80,20 @@ const App: React.FC = () => {
       platform: navigator.platform,
       lang: navigator.language
     };
-    const updatedHistory = [newVisit, ...history].slice(0, 50);
+    const updatedHistory = [newVisit, ...history].slice(0, 100);
     localStorage.setItem('universal_visitors', JSON.stringify(updatedHistory));
     setVisitorHistory(updatedHistory);
 
     const initialServices: Service[] = [
-      { id: 'seo', title: 'Universal SEO Node', description: 'Posicionamiento basado en semántica y autoridad técnica. Dominamos el algoritmo de búsqueda de Google 2025 con IA.', icon: 'Search', accent: 'text-brand-cyan', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015', details: ['Indexación AI-Ready', 'Core Web Vitals Elite', 'Semantic Graph Domination', 'Lighthouse 100/100'] },
-      { id: 'ai', title: 'Universal RAG Core', description: 'Agentes conversacionales con memoria persistente y acceso a datos en tiempo real para ventas automatizadas 24/7.', icon: 'Cpu', accent: 'text-brand-emerald', image: 'https://images.unsplash.com/photo-1531746790731-6c087fecd05a?q=80&w=2010', details: ['Meta Cloud API Integration', 'Persistente Knowledge Base', 'Lead Scoring Automático', 'Multi-Language Support'] },
-      { id: 'ecom', title: 'Infinite E-commerce', description: 'Tiendas de rendimiento extremo con arquitecturas headless. Escalabilidad masiva bajo el sello de Universal Business Technology.', icon: 'ShoppingBag', accent: 'text-brand-vivid', image: 'https://images.unsplash.com/photo-1523474253046-7cd2ad070262?q=80&w=2070', details: ['Headless Architecture', 'Edge Payment Processing', 'Real-time Stock Sync', 'Next.js 15 Ready'] }
+      { id: 'seo', title: 'Cosmic SEO Node', description: 'Visibilidad a escala universal. Dominamos el algoritmo de búsqueda galáctico.', icon: 'Search', accent: 'text-brand-cyan', image: 'https://images.unsplash.com/photo-1464802686167-b939a6910659?q=80&w=2070&auto=format&fit=crop', details: ['Indexación AI-Ready', 'Lighthouse 100/100', 'Core Web Vitals Elite'] },
+      { id: 'ai', title: 'Nebula RAG Core', description: 'Agentes inteligentes con memoria estelar persistente para ventas automáticas.', icon: 'Cpu', accent: 'text-brand-emerald', image: 'https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=2071&auto=format&fit=crop', details: ['Meta Cloud API Integration', 'Persistente Knowledge Base'] },
+      { id: 'ecom', title: 'Infinite E-commerce', description: 'Tiendas de rendimiento extremo para negocios masivos y escalables.', icon: 'ShoppingBag', accent: 'text-brand-vivid', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2010&auto=format&fit=crop', details: ['Headless Architecture', 'Edge Payment Processing'] }
     ];
     setServicesData(initialServices);
 
     const initialProjects: Project[] = [
-      { id: 'p1', name: 'Universal Business Tech', category: 'Enterprise Core', url: 'https://universalbussinestechnology.000webhostapp.com/', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070', description: 'Ecosistema centralizado para la gestión de pedidos y entrega de e-commerce.', stats: [{label: 'Tech', value: 'PHP/JS'}, {label: 'Scope', value: 'Regional'}] },
-      { id: 'p2', name: 'Software Store Engine', category: 'E-commerce IA', url: 'https://tienda-de-software.minegos.co/', image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072', description: 'Tienda automatizada para distribución de licencias y servicios digitales.', stats: [{label: 'Uptime', value: '99.9%'}, {label: 'Automation', value: 'High'}] },
-      { id: 'p3', name: 'Gastos Conductor AI', category: 'Mobile / SaaS', url: 'https://gastoscontrolconductor.000webhostapp.com/', image: 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=2037', description: 'Aplicativo de control logístico y financiero para transportadores.', stats: [{label: 'Platform', value: 'Hybrid'}, {label: 'UI', value: 'Custom'}] }
+      { id: 'p1', name: 'Universal Business Tech', category: 'Enterprise Core', url: 'https://universalbussinestechnology.000webhostapp.com/', image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop', description: 'Ecosistema centralizado de gestión.', stats: [{label: 'Tech', value: 'PHP/JS'}, {label: 'Scope', value: 'Global'}] },
+      { id: 'p2', name: 'Software Store Engine', category: 'E-commerce IA', url: 'https://tienda-de-software.minegos.co/', image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=2070&auto=format&fit=crop', description: 'Tienda automatizada de licencias.', stats: [{label: 'Uptime', value: '99.9%'}] }
     ];
     setProjectsData(initialProjects);
   }, []);
@@ -78,6 +101,11 @@ const App: React.FC = () => {
   const handleUpdateOrders = (newOrders: Order[]) => {
     setOrders(newOrders);
     localStorage.setItem('universal_orders', JSON.stringify(newOrders));
+  };
+
+  const handleUpdatePayments = (newConfig: PaymentConfig) => {
+    setPaymentConfig(newConfig);
+    localStorage.setItem('universal_payment_config', JSON.stringify(newConfig));
   };
 
   const handleSelectModule = (m: ModuleData) => {
@@ -100,31 +128,42 @@ const App: React.FC = () => {
   };
 
   const experiences: ExperienceRecord[] = [
-    { id: 'exp1', role: 'Desarrollador Web Full Stack', company: 'Universal Business Technology (Medellín)', period: '07/2020 - Presente', description: 'Líder técnico orquestando sistemas informáticos para clientes globales. Desarrollo de aplicativos corporativos de alto impacto.', techStack: ['PHP', 'React', 'Node.js', 'MySQL', 'APIs'] },
-    { id: 'exp2', role: 'Líder IT', company: 'Comware S.A.S', period: '11/2017 - 07/2019', description: 'Coordinación de plataformas de autogestión y CRM para TigoUne a nivel nacional.', techStack: ['C++', 'CRM', 'Networks', 'IT Management'] },
-    { id: 'exp3', role: 'Analista de Software', company: 'Priceless de Colombia / Compufacil', period: '01/2017 - 11/2017', description: 'Programación de sistemas para audiencias virtuales y web para consultas judiciales.', techStack: ['Java Spring', 'Linux', 'SQL', 'JavaScript'] },
-    { id: 'exp4', role: 'Líder Administrativo IT', company: 'Universal Servicios Tecnológicos', period: '05/2014 - 12/2016', description: 'Desarrollador full stack encargado de sistemas de pedidos y e-commerce.', techStack: ['Laravel', 'CodeIgniter', 'Angular', 'MVC'] }
+    { id: 'exp1', role: 'Universal Web Architect', company: siteConfig.brandName, period: '07/2020 - Presente', description: 'Orquestando sistemas informáticos de alto rendimiento y escalabilidad masiva.', techStack: ['PHP', 'React', 'Node.js', 'AI RAG'] }
   ];
 
   return (
-    <div className="min-h-screen bg-brand-dark text-white selection:bg-brand-cyan/40 font-sans">
+    <div className={`min-h-screen transition-colors duration-1000 ${theme === 'dark' ? 'bg-brand-dark text-white' : 'bg-brand-soft text-slate-900'} selection:bg-brand-cyan/40 font-sans`}>
       <Navbar 
         activeSection="hero"
-        toggleTheme={() => {}} 
-        isDarkMode={true}
+        toggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} 
+        isDarkMode={theme === 'dark'}
         isLoggedIn={!!user}
         onPortalClick={() => user ? setView('dashboard') : setShowAuth(true)}
-        onHomeClick={() => { setView('landing'); setActiveModule(null); }}
+        onHomeClick={() => { setView('landing'); setActiveModule(null); setActiveSubPage(null); }}
       />
       
+      {/* Floating Theme Toggle */}
+      <button 
+        onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+        className="fixed bottom-8 left-8 z-[110] w-16 h-16 glass-card rounded-2xl flex items-center justify-center shadow-3xl hover:scale-110 active:scale-95 transition-all border-brand-cyan/20"
+      >
+        {theme === 'dark' ? <Sun size={28} className="text-brand-gold" /> : <Moon size={28} className="text-brand-blue" />}
+      </button>
+
       <main className="relative">
         {view === 'landing' && (
           <div className="animate-in fade-in duration-1000">
-            <section id="hero"><Hero slides={heroSlides} onExplore={() => document.getElementById('services')?.scrollIntoView({behavior: 'smooth'})} /></section>
+            <section id="hero">
+              <Hero 
+                slides={heroSlides} 
+                onExplore={() => document.getElementById('services')?.scrollIntoView({behavior: 'smooth'})} 
+              />
+            </section>
             <section id="services"><Services services={servicesData} onSelectModule={handleSelectModule} /></section>
             <section id="personal"><CV experiences={experiences} education={ExperiencesData.education} certifications={ExperiencesData.certifications} /></section>
+            <section id="testimonials"><Testimonials /></section>
             <section id="projects"><Projects projects={projectsData} onSelectProject={handleSelectModule} /></section>
-            <section id="quotation"><Quotation /></section>
+            <section id="quotation"><Quotation onOrderGenerated={(o) => handleUpdateOrders([...orders, o])} /></section>
             <section id="payments"><Payments config={paymentConfig} /></section>
             <section id="contact"><Contact /></section>
           </div>
@@ -138,7 +177,7 @@ const App: React.FC = () => {
             dbData={{ hero: heroSlides, services: servicesData, projects: projectsData, payments: paymentConfig, orders }}
             onUpdateData={(type, data) => {
               if (type === 'orders') handleUpdateOrders(data);
-              if (type === 'payments') setPaymentConfig(data);
+              if (type === 'payments') handleUpdatePayments(data);
             }}
           />
         )}
@@ -156,32 +195,46 @@ const App: React.FC = () => {
         )}
       </main>
 
+      <a 
+        href="https://wa.me/573197368698?text=Hola%20Johnatan,%20vi%20tu%20plataforma%20Universal%20Tech%20y%20me%20gustaría%20una%20consultoría." 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="fixed bottom-8 right-8 z-[110] w-20 h-20 bg-brand-emerald rounded-3xl flex items-center justify-center text-brand-dark shadow-[0_25px_50px_rgba(0,255,148,0.4)] hover:scale-110 active:scale-95 transition-all animate-float-fast"
+      >
+        <MessageCircle size={44} />
+      </a>
+
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} onLogin={handleLogin} />}
 
-      <footer className="pt-32 pb-16 px-6 bg-brand-dark border-t border-white/5 relative overflow-hidden">
-        <div className="section-wrapper text-center">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-12 mb-20">
-             <div className="text-left space-y-4">
-               <h2 className="text-4xl font-display font-black tracking-tighter uppercase text-white">
+      <footer className="pt-48 pb-24 px-6 relative overflow-hidden text-center">
+        <div className="section-wrapper">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-16 mb-24">
+             <div className="text-left space-y-6">
+               <h2 className="text-5xl font-display font-black tracking-tighter uppercase leading-none">
                  Johnatan Vallejo<br />
-                 <span className="gradient-text-vibrant italic">Universal Business Technology</span>
+                 <span className="gradient-text-vibrant italic">{siteConfig.brandName}</span>
                </h2>
-               <p className="text-slate-500 max-w-xs text-xs font-black uppercase tracking-[0.4em] leading-relaxed">High Performance Engineering & Universal AI Solutions.</p>
+               <p className="text-slate-500 max-w-sm text-sm font-black uppercase tracking-[0.5em] leading-relaxed">
+                 The Universal Standard for Digital Excellence.
+               </p>
              </div>
-             <div className="flex gap-6">
+             <div className="flex gap-8">
                 {[
                   { icon: Github, url: 'https://github.com/johnvll/hv' },
                   { icon: Linkedin, url: 'https://www.linkedin.com/in/johnatan-vallejo-60938a190' },
                   { icon: Instagram, url: 'https://www.instagram.com/johnncloudy/' }
                 ].map((social, i) => (
-                  <a key={i} href={social.url} target="_blank" rel="noopener noreferrer" className="w-14 h-14 rounded-2xl glass-card border-white/10 flex items-center justify-center text-slate-500 hover:text-brand-cyan hover:border-brand-cyan transition-all transform hover:-translate-y-2">
-                    <social.icon size={20} />
+                  <a key={i} href={social.url} target="_blank" rel="noopener noreferrer" className="w-20 h-20 rounded-3xl glass-card border-white/10 flex items-center justify-center text-slate-500 hover:text-brand-cyan hover:border-brand-cyan transition-all transform hover:-translate-y-4 hover:bg-white/10">
+                    <social.icon size={32} />
                   </a>
                 ))}
              </div>
           </div>
-          <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-            <p className="text-[9px] font-black text-slate-700 uppercase tracking-[0.6em]">© 2025 UNIVERSAL BUSINESS TECHNOLOGY. ALL RIGHTS RESERVED.</p>
+          <div className="pt-16 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
+             <p className="text-[11px] font-black text-slate-700 uppercase tracking-[0.6em]">{siteConfig.footerText}</p>
+             <button onClick={() => window.scrollTo({top:0, behavior:'smooth'})} className="text-[11px] font-black uppercase tracking-widest text-brand-cyan flex items-center gap-3">
+                <ArrowLeft size={16} className="rotate-90" /> VOLVER AL ORIGEN
+             </button>
           </div>
         </div>
       </footer>
@@ -195,18 +248,14 @@ const App: React.FC = () => {
   );
 };
 
-// Auxiliary Data
 const ExperiencesData = {
   education: [
-    { id: 'edu1', degree: 'IA & Machine Learning Avanzado', institution: 'Platzi', period: '2022 - 2023' },
-    { id: 'edu2', degree: 'Carrera Desarrollo Full Stack', institution: 'Digital House', period: '12/2020 - 07/2022' },
-    { id: 'edu3', degree: 'Especialización Seguridad Informática', institution: 'SENA', period: '2013' },
-    { id: 'edu4', degree: 'Tecnólogo Administración de Redes', institution: 'SENA', period: '2008 - 2010' }
+    { id: 'edu1', degree: 'Singularidad IA & Machine Learning', institution: 'Platzi', period: '2022 - 2023' },
+    { id: 'edu2', degree: 'Master Full Stack Development', institution: 'Digital House', period: '12/2020 - 07/2022' }
   ],
   certifications: [
     { id: 'cert1', name: 'ITIL v4 Foundation', year: '2020' },
-    { id: 'cert2', name: 'Cisco CCNA Certified', year: '2010' },
-    { id: 'cert3', name: 'Advanced Java Programming', year: '2011' }
+    { id: 'cert2', name: 'Cisco CCNA Certified', year: '2010' }
   ]
 };
 

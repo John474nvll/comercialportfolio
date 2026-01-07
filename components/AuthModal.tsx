@@ -32,13 +32,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLogin }) => {
     setTimeout(() => {
       if (activeTab === 'login') {
         if (formData.email === ADMIN_EMAIL && formData.password === ADMIN_PASS) {
-          onLogin({
+          const adminUser: User = {
             id: 'MASTER-UNIVERSAL-01',
             name: 'Johnatan Vallejo',
             email: ADMIN_EMAIL,
             role: 'admin',
             lastLogin: new Date().toISOString()
-          });
+          };
+          onLogin(adminUser);
         } else {
           const users = JSON.parse(localStorage.getItem('universal_registered_users') || '[]');
           const foundUser = users.find((u: any) => u.email === formData.email && u.password === formData.password);

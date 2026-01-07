@@ -1,12 +1,13 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
-  CheckCircle, ShoppingBag, Zap, 
-  Globe, ShieldCheck, Loader2,
-  Layers, Cpu, Mail, Send, History, Sparkles, ArrowRight,
-  Database, Network, Activity, Monitor
+  ShieldCheck, Loader2,
+  Layers, Cpu, Send, Sparkles,
+  Network, HelpCircle, X, Zap, 
+  Terminal, Code
 } from 'lucide-react';
-import { generateArchitectureProposal } from '../services/gemini';
+import { generateArchitectureProposal, getAIHelp } from '../services/gemini';
+import { Order } from '../types';
 
 interface Proposal {
   title: string;
@@ -17,7 +18,11 @@ interface Proposal {
   timeline: string;
 }
 
-export const Quotation: React.FC = () => {
+interface QuotationProps {
+  onOrderGenerated?: (order: Order) => void;
+}
+
+export const Quotation: React.FC<QuotationProps> = ({ onOrderGenerated }) => {
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
@@ -26,263 +31,227 @@ export const Quotation: React.FC = () => {
   const [proposal, setProposal] = useState<Proposal | null>(null);
   const [status, setStatus] = useState('');
   const [isSent, setIsSent] = useState(false);
+  
+  const [showHelp, setShowHelp] = useState(false);
+  const [helpQuery, setHelpQuery] = useState('');
+  const [helpResponse, setHelpResponse] = useState('');
+  const [isHelpLoading, setIsHelpLoading] = useState(false);
 
   const handleGenerateProposal = async () => {
     if (!name || !requirements) return;
     setIsGenerating(true);
-    setStatus('ORCHESTRATING UNIVERSAL CORE...');
+    setStatus('CONECTANDO NODO DE ARQUITECTURA...');
     
-    const result = await generateArchitectureProposal(name, company || 'Independent Entity', requirements);
-    
-    if (result) {
-      setProposal(result);
+    try {
+      const result = await generateArchitectureProposal(name, company || 'Independiente', requirements);
+      if (result) setProposal(result);
+    } catch (e) {
+      console.error(e);
+      alert('Error de enlace neuronal. Reintenta.');
+    } finally {
+      setIsGenerating(false);
+      setStatus('');
     }
-    setIsGenerating(false);
-    setStatus('');
+  };
+
+  const handleAIHelp = async () => {
+    if (!helpQuery) return;
+    setIsHelpLoading(true);
+    try {
+      const response = await getAIHelp(helpQuery);
+      setHelpResponse(response || 'No se pudo obtener ayuda.');
+    } catch (e) {
+      setHelpResponse('Error de conexión con el nodo de IA.');
+    } finally {
+      setIsHelpLoading(false);
+    }
   };
 
   const handleDispatch = () => {
+    if (!proposal) return;
     setIsSent(true);
-    setStatus('ENCRYPTING UNIVERSAL PROTOCOLS...');
+    setStatus('SYNCING TO UNIVERSAL HUB...');
     
+    const newOrder: Order = {
+      id: 'ORD-' + Math.floor(Math.random() * 9000),
+      clientName: name,
+      service: proposal.title,
+      budget: proposal.priceRange,
+      priority: 'Alta',
+      objective: proposal.summary,
+      date: new Date().toLocaleDateString(),
+      status: 'Lead'
+    };
+
     setTimeout(() => {
-      setStatus('DISPATCHING COPIES...');
-      setTimeout(() => {
-        const waMessage = `🚀 *UNIVERSAL PROPOSAL GENERATED*\n\n👤 *Client:* ${name}\n🏢 *Company:* ${company}\n📧 *Email:* ${email}\n\n📋 *Proposal:* ${proposal?.title}\n💰 *Investment:* ${proposal?.priceRange}\n⏳ *Timeline:* ${proposal?.timeline}\n\n_System: Universal Business Technology AI Node._`;
-        window.open(`https://wa.me/573197368698?text=${encodeURIComponent(waMessage)}`, '_blank');
-        setIsSent(false);
-        setStatus('');
-      }, 2000);
-    }, 1500);
+      onOrderGenerated?.(newOrder);
+      const waMessage = `🚀 *UNIVERSAL PROPOSAL GENERATED*\n\n👤 *Client:* ${name}\n🏢 *Company:* ${company}\n📋 *Proposal:* ${proposal.title}\n💰 *Investment:* ${proposal.priceRange}\n⏳ *Timeline:* ${proposal.timeline}\n\n_System: Universal AI Agent._`;
+      window.open(`https://wa.me/573197368698?text=${encodeURIComponent(waMessage)}`, '_blank');
+      setIsSent(false);
+      setStatus('');
+      alert('Propuesta despachada y guardada en el Dashboard.');
+    }, 2000);
   };
 
   return (
-    <div id="quotation" className="py-48 px-6 bg-[#020617] relative tex-matrix-gold overflow-hidden reveal">
-      <div className="absolute top-0 right-0 w-[1000px] h-[1000px] bg-brand-cyan/10 blur-[180px] rounded-full pointer-events-none animate-pulse"></div>
-      <div className="absolute bottom-0 left-0 w-[1000px] h-[1000px] bg-brand-vivid/10 blur-[180px] rounded-full pointer-events-none animate-pulse"></div>
+    <div id="quotation" className="py-48 px-6 bg-brand-dark relative tex-matrix-gold overflow-hidden reveal">
+      
+      {/* Modern Loader Overlay */}
+      {isGenerating && (
+        <div className="universal-loader">
+          <div className="relative">
+             <div className="w-48 h-48 rounded-full border-2 border-brand-cyan/20 border-t-brand-cyan animate-spin"></div>
+             <div className="absolute inset-0 flex items-center justify-center">
+                <Cpu size={48} className="text-brand-cyan animate-pulse" />
+             </div>
+          </div>
+          <p className="mt-12 text-brand-cyan font-display font-black text-2xl uppercase tracking-[0.5em] animate-pulse">{status}</p>
+          <div className="mt-6 flex flex-col items-center">
+             <span className="code-text">> ANALYZING REQUIREMENTS...</span>
+             <span className="code-text">> GENERATING ARCHITECTURE BLUEPRINT...</span>
+             <span className="code-text">> CALCULATING ROI & SCALABILITY...</span>
+          </div>
+        </div>
+      )}
 
       <div className="section-wrapper relative z-10">
-        <div className="text-center mb-32 space-y-10 max-w-5xl mx-auto animate-slide-up">
+        <div className="text-center mb-32 space-y-10 max-w-5xl mx-auto">
           <div className="inline-flex items-center gap-4 px-10 py-4 rounded-full glass-card border-brand-cyan/40 text-brand-cyan text-[12px] font-black uppercase tracking-[0.6em] shadow-[0_0_50px_rgba(0,223,216,0.3)] animate-float">
-            <Cpu size={20} className="animate-spin-slow" /> 🔥 𝗨𝗡𝗜𝗩𝗘𝗥𝗦𝗔𝗟 — 𝗕𝗨𝗦𝗜𝗡𝗘𝗦𝗦 — TECH V5.2
+            <Cpu size={20} className="animate-spin-slow" /> 🔥 𝗨𝗡𝗜𝗩𝗘𝗥𝗦𝗔𝗟 — 𝗕𝗨𝗦𝗜𝗡𝗘𝗦𝗦 — TECH V6.0
           </div>
-          <h2 className="text-7xl md:text-[10rem] font-display font-black text-white uppercase tracking-tighter leading-none">
+          <h2 className="text-7xl md:text-[11rem] font-display font-black text-white uppercase tracking-tighter leading-none">
             Architect <br />
-            <span className="gradient-text-vibrant italic">Your Growth</span>
+            <span className="gradient-text-vibrant italic">Universal Growth</span>
           </h2>
-          <p className="text-slate-400 text-2xl md:text-3xl font-accent italic opacity-80 max-w-3xl mx-auto leading-relaxed">
-            Inyecta tus requerimientos técnicos en el Hub de Universal Business y deja que nuestra IA diseñe tu ecosistema.
+          <p className="text-slate-500 text-2xl font-accent max-w-2xl mx-auto italic font-medium">
+            Transformamos tus necesidades en especificaciones técnicas de alto impacto mediante orquestación de IA en tiempo real.
           </p>
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-16 items-start">
-          
-          <div className="xl:col-span-5 space-y-10 animate-in slide-in-from-left duration-1000">
-            <div className="glass-card rounded-[70px] p-16 neon-border-pina space-y-12 bg-brand-gold/5 backdrop-blur-3xl transform hover:scale-[1.02] transition-all">
+          <div className="xl:col-span-5 space-y-10">
+            <div className="glass-card rounded-[70px] p-16 neon-border-cian space-y-12 backdrop-blur-3xl relative overflow-hidden group">
+              <div className="absolute -top-24 -left-24 w-60 h-60 bg-brand-cyan/10 blur-[100px] rounded-full"></div>
+              
+              <button 
+                onClick={() => setShowHelp(true)}
+                className="absolute top-10 right-10 w-16 h-16 rounded-[24px] bg-brand-cyan/10 border border-brand-cyan/20 flex items-center justify-center text-brand-cyan hover:bg-brand-cyan hover:text-white transition-all shadow-xl group"
+              >
+                <HelpCircle size={28} className="group-hover:rotate-12 transition-transform" />
+              </button>
+
               <div className="flex items-center gap-8">
-                 <div className="w-20 h-20 rounded-3xl bg-brand-gold/20 flex items-center justify-center text-brand-gold shadow-[0_0_30px_rgba(255,251,125,0.5)]">
-                    <Layers size={40} />
+                 <div className="w-24 h-24 rounded-3xl bg-brand-cyan/20 flex items-center justify-center text-brand-cyan shadow-[0_0_30px_rgba(0,223,216,0.5)]">
+                    <Layers size={48} />
                  </div>
-                 <div>
-                    <h3 className="text-4xl font-display font-black text-white uppercase tracking-tighter">Blueprint Input</h3>
-                    <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest mt-2">Medellín Node // Deployment Active</p>
-                 </div>
+                 <h3 className="text-4xl font-display font-black text-white uppercase tracking-tighter">Engine Input</h3>
               </div>
 
-              <div className="space-y-8">
+              <div className="space-y-10">
                 <div className="space-y-4">
-                  <label className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-500 ml-6">User Identity</label>
-                  <input 
-                    type="text" placeholder="Tu Nombre Completo" value={name} onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-[35px] px-10 py-7 text-white font-bold outline-none focus:neon-border-cian transition-all placeholder:text-slate-800 text-lg"
-                  />
+                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-6">Identidad Master</label>
+                  <input type="text" placeholder="Tu Nombre Completo" value={name} onChange={(e) => setName(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-[35px] px-10 py-7 text-white font-bold outline-none focus:neon-border-cian transition-all placeholder:text-slate-800 text-lg" />
                 </div>
                 <div className="space-y-4">
-                  <label className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-500 ml-6">Corporate Origin</label>
-                  <input 
-                    type="text" placeholder="Empresa / Proyecto" value={company} onChange={(e) => setCompany(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-[35px] px-10 py-7 text-white font-bold outline-none focus:neon-border-limon transition-all placeholder:text-slate-800 text-lg"
-                  />
+                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-6">Corporación / Nodo</label>
+                  <input type="text" placeholder="Empresa / Proyecto" value={company} onChange={(e) => setCompany(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-[35px] px-10 py-7 text-white font-bold outline-none focus:neon-border-limon transition-all placeholder:text-slate-800 text-lg" />
                 </div>
                 <div className="space-y-4">
-                  <label className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-500 ml-6">Secure Gateway (Email)</label>
-                  <input 
-                    type="email" placeholder="email@universal.com" value={email} onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-[35px] px-10 py-7 text-white font-bold outline-none focus:neon-border-magenta transition-all placeholder:text-slate-800 text-lg"
-                  />
+                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-6">Protocolo de Contacto</label>
+                  <input type="email" placeholder="email@universal.com" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-[35px] px-10 py-7 text-white font-bold outline-none focus:neon-border-magenta transition-all placeholder:text-slate-800 text-lg" />
                 </div>
                 <div className="space-y-4">
-                  <label className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-500 ml-6">Technical Scope</label>
-                  <textarea 
-                    rows={5} placeholder="Describe el ecosistema que deseas escalar..." 
-                    value={requirements} onChange={(e) => setRequirements(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-[50px] px-10 py-8 text-white font-bold outline-none focus:neon-border-uva transition-all placeholder:text-slate-800 resize-none text-lg"
-                  />
+                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-6">Requerimientos de Alto Nivel</label>
+                  <textarea rows={5} placeholder="Describe el reto técnico..." value={requirements} onChange={(e) => setRequirements(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-[50px] px-10 py-8 text-white font-bold outline-none focus:neon-border-uva transition-all placeholder:text-slate-800 resize-none text-lg" />
                 </div>
 
-                <button 
-                  onClick={handleGenerateProposal}
-                  disabled={!name || !requirements || isGenerating}
-                  className="w-full py-10 bg-white text-slate-950 rounded-[40px] font-display font-black text-2xl uppercase tracking-[0.2em] hover:bg-brand-gold hover:scale-[1.05] transition-all shadow-3xl flex items-center justify-center gap-6 group disabled:opacity-30"
-                >
-                  {isGenerating ? <Loader2 className="animate-spin" size={32} /> : (
-                    <>
-                      Scale Engine
-                      <Sparkles size={32} className="group-hover:rotate-12 transition-transform text-brand-gold" />
-                    </>
-                  )}
+                <button onClick={handleGenerateProposal} disabled={!name || !requirements || isGenerating} className="w-full py-12 bg-white text-brand-dark rounded-[40px] font-display font-black text-3xl uppercase tracking-[0.3em] hover:bg-brand-cyan hover:text-white hover:scale-[1.05] transition-all shadow-3xl flex items-center justify-center gap-8 group disabled:opacity-30">
+                  <span>ORQUESTAR</span>
+                  <Sparkles size={32} className="text-brand-gold animate-pulse" />
                 </button>
               </div>
             </div>
           </div>
 
-          <div className="xl:col-span-7 h-full">
-            {!proposal && !isGenerating ? (
-              <div className="h-[950px] glass-card rounded-[70px] neon-border-cian bg-brand-cyan/5 p-16 md:p-24 space-y-16 animate-in fade-in duration-1000 overflow-hidden relative">
-                <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
-                  <Network size={400} />
+          <div className="xl:col-span-7">
+            {proposal ? (
+              <div className="glass-card rounded-[70px] neon-border-kiwi bg-brand-emerald/5 p-16 md:p-24 space-y-16 animate-slide-in-right shadow-[0_60px_120px_rgba(0,255,148,0.2)]">
+                <div className="flex justify-between items-start gap-10">
+                  <h3 className="text-6xl md:text-8xl font-display font-black text-white uppercase tracking-tighter leading-none">{proposal.title}</h3>
+                  <div className="p-10 bg-brand-emerald/20 text-brand-emerald rounded-[40px] border-2 border-brand-emerald/40 shadow-xl"><ShieldCheck size={56} /></div>
+                </div>
+                <p className="text-slate-300 text-3xl italic font-accent font-medium leading-relaxed">"{proposal.summary}"</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                   <div className="p-12 rounded-[50px] bg-brand-wine/10 neon-border-vinotinto group hover:bg-brand-wine/20 transition-all">
+                      <p className="text-[11px] font-black text-slate-600 uppercase tracking-[0.5em] mb-6">Investment Node</p>
+                      <p className="text-7xl font-display font-black text-brand-gold">{proposal.priceRange} <span className="text-2xl opacity-50">USD</span></p>
+                   </div>
+                   <div className="p-12 rounded-[50px] bg-brand-electric/10 neon-border-uva group hover:bg-brand-electric/20 transition-all">
+                      <p className="text-[11px] font-black text-slate-600 uppercase tracking-[0.5em] mb-6">Project Horizon</p>
+                      <p className="text-7xl font-display font-black text-brand-cyan">{proposal.timeline}</p>
+                   </div>
                 </div>
                 
-                <div className="relative z-10 space-y-10">
-                  <div className="flex items-center gap-6">
-                    <div className="w-20 h-20 rounded-[30px] bg-brand-cyan/20 flex items-center justify-center text-brand-cyan animate-pulse">
-                      <Monitor size={48} />
-                    </div>
-                    <div>
-                      <h3 className="text-5xl font-display font-black text-white uppercase tracking-tighter">Universal Architect Hub</h3>
-                      <p className="text-brand-cyan text-[11px] font-black uppercase tracking-[0.6em] mt-2">System Status: Ready for Initialization</p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-8">
-                     <div className="p-8 rounded-[40px] bg-white/5 border border-white/10 space-y-4">
-                        <Activity className="text-brand-lime" size={24} />
-                        <h4 className="text-white font-bold text-xl uppercase tracking-tighter">Live Telemetry</h4>
-                        <p className="text-slate-500 text-sm font-medium">Arquitecturas optimizadas en tiempo real mediante LLMs de última generación.</p>
-                     </div>
-                     <div className="p-8 rounded-[40px] bg-white/5 border border-white/10 space-y-4">
-                        <Database className="text-brand-vivid" size={24} />
-                        <h4 className="text-white font-bold text-xl uppercase tracking-tighter">Asset Processing</h4>
-                        <p className="text-slate-500 text-sm font-medium">Gestión integral de recursos, costos y timelines para tu infraestructura.</p>
-                     </div>
-                  </div>
-
-                  <div className="space-y-8 pt-10">
-                     <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-[0.4em] text-slate-600">
-                        <span>Node Performance</span>
-                        <span className="text-brand-emerald">99.9% Uptime</span>
-                     </div>
-                     <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
-                        <div className="h-full bg-gradient-to-r from-brand-cyan via-brand-vivid to-brand-gold w-3/4 animate-shimmer"></div>
-                     </div>
-                     <div className="flex justify-between items-center bg-white/5 p-8 rounded-[40px] border border-white/10">
-                        <div className="flex items-center gap-4">
-                           <div className="w-12 h-12 rounded-2xl bg-brand-gold/10 flex items-center justify-center text-brand-gold">
-                              <Zap size={24} />
-                           </div>
-                           <span className="text-white font-black uppercase tracking-widest text-sm">Deployment Ready</span>
-                        </div>
-                        <span className="text-slate-500 font-mono text-xs">LOC: MEDELLIN_CO</span>
-                     </div>
-                  </div>
-
-                  <div className="pt-12 text-center">
-                    <p className="text-slate-400 font-accent italic text-lg leading-relaxed max-w-sm mx-auto opacity-60">
-                      "Ingresa tus datos a la izquierda para orquestar tu propuesta técnica cinemática instantáneamente."
-                    </p>
-                  </div>
+                <div className="space-y-6">
+                   <p className="text-[12px] font-black text-slate-600 uppercase tracking-widest flex items-center gap-3"><Terminal size={16} /> Stack de Tecnologías Sugerido</p>
+                   <div className="flex flex-wrap gap-4">
+                      {proposal.techStack.map(t => (
+                        <span key={t} className="px-8 py-3 rounded-2xl bg-white/5 border border-white/10 text-[11px] font-black text-white uppercase tracking-widest hover:border-brand-cyan transition-colors">{t}</span>
+                      ))}
+                   </div>
                 </div>
-              </div>
-            ) : isGenerating ? (
-              <div className="h-[950px] glass-card rounded-[70px] neon-border-cian flex flex-col items-center justify-center text-center p-24 space-y-16 bg-brand-cyan/5">
-                 <div className="relative">
-                    <div className="w-56 h-56 rounded-[60px] border-4 border-brand-cyan/30 animate-spin-slow"></div>
-                    <div className="absolute inset-0 flex items-center justify-center text-brand-cyan">
-                       <Cpu size={80} className="animate-pulse" />
-                    </div>
-                 </div>
-                 <div className="space-y-8">
-                    <p className="text-brand-cyan text-xl font-black uppercase tracking-[0.6em] animate-pulse">{status}</p>
-                    <div className="w-80 h-3 bg-white/5 rounded-full overflow-hidden mx-auto border border-white/10">
-                       <div className="h-full bg-brand-cyan animate-shimmer w-full"></div>
-                    </div>
-                 </div>
+
+                <button onClick={handleDispatch} disabled={isSent} className={`w-full py-14 rounded-[50px] font-display font-black text-4xl uppercase tracking-[0.4em] shadow-3xl flex items-center justify-center gap-10 transition-all ${isSent ? 'bg-brand-emerald text-white' : 'btn-buy text-white hover:scale-[1.05]'}`}>
+                  {isSent ? <Loader2 className="animate-spin" size={48} /> : <><Send size={40} /> ADQUIRIR PROTOCOLO</>}
+                </button>
+                <p className="text-center text-slate-600 text-[10px] font-black uppercase tracking-[0.6em]">Consúltanos para planes de financiamiento corporativo.</p>
               </div>
             ) : (
-              <div className="h-full glass-card rounded-[70px] neon-border-kiwi bg-brand-emerald/5 p-16 md:p-24 space-y-16 animate-slide-in-right shadow-[0_60px_120px_rgba(0,255,148,0.2)]">
-                <div className="absolute top-10 right-10 text-brand-emerald opacity-20">
-                   <Sparkles size={120} />
-                </div>
-
-                <div className="flex flex-col md:flex-row justify-between items-start gap-10 relative z-10">
-                  <div className="space-y-4">
-                    <h3 className="text-6xl md:text-8xl font-display font-black text-white uppercase tracking-tighter leading-none">{proposal.title}</h3>
-                    <p className="text-brand-emerald text-[12px] font-black uppercase tracking-[0.6em]">Universal Business Tech Solution</p>
-                  </div>
-                  <div className="p-8 bg-brand-emerald/20 text-brand-emerald rounded-[35px] border-2 border-brand-emerald/40 shadow-[0_0_40px_rgba(0,255,148,0.5)]">
-                     <ShieldCheck size={48} />
-                  </div>
-                </div>
-
-                <div className="p-12 rounded-[50px] bg-white/5 border-2 neon-border-limon space-y-6 shadow-xl">
-                  <p className="text-slate-300 text-2xl italic leading-relaxed font-accent">"{proposal.summary}"</p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-                  <div className="space-y-10">
-                    <h4 className="text-sm font-black text-slate-500 uppercase tracking-[0.4em] flex items-center gap-4">
-                       <Zap size={20} className="text-brand-gold" /> Deliverables
-                    </h4>
-                    <ul className="space-y-6">
-                      {proposal.deliverables.map((d, i) => (
-                        <li key={i} className="flex items-center gap-5 text-xl text-white font-bold hover:translate-x-4 transition-all">
-                           <div className="w-3 h-3 rounded-full bg-brand-emerald"></div> {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="space-y-10">
-                    <h4 className="text-sm font-black text-slate-500 uppercase tracking-[0.4em] flex items-center gap-4">
-                       <Globe size={20} className="text-brand-cyan" /> Tech Stack
-                    </h4>
-                    <div className="flex flex-wrap gap-4">
-                      {proposal.techStack.map((t, i) => (
-                        <span key={i} className="px-6 py-3 bg-white/5 rounded-2xl text-[12px] font-black uppercase tracking-widest text-brand-cyan border-2 border-brand-cyan/20">
-                          {t}
-                        </span>
-                      ))}
+              <div className="h-[900px] glass-card rounded-[70px] neon-border-cian bg-brand-cyan/5 p-24 flex flex-col items-center justify-center text-center space-y-12">
+                 <div className="relative">
+                    <Network size={160} className="text-brand-cyan opacity-20" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                       <Zap size={60} className="text-brand-cyan animate-pulse" />
                     </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pt-10 border-t border-white/10">
-                   <div className="p-10 rounded-[45px] bg-brand-wine/10 neon-border-vinotinto">
-                      <p className="text-[11px] font-black text-slate-600 uppercase tracking-[0.4em] mb-4">Investment</p>
-                      <p className="text-6xl font-display font-black text-brand-gold">{proposal.priceRange} <span className="text-xl">USD</span></p>
-                   </div>
-                   <div className="p-10 rounded-[45px] bg-brand-electric/10 neon-border-uva">
-                      <p className="text-[11px] font-black text-slate-600 uppercase tracking-[0.4em] mb-4">Phase Duration</p>
-                      <p className="text-6xl font-display font-black text-brand-cyan">{proposal.timeline}</p>
-                   </div>
-                </div>
-
-                <button 
-                  onClick={handleDispatch}
-                  disabled={isSent}
-                  className={`w-full py-12 rounded-[45px] font-display font-black text-3xl uppercase tracking-[0.3em] shadow-3xl flex items-center justify-center gap-8 transition-all
-                    ${isSent ? 'bg-brand-emerald text-white' : 'bg-brand-vivid text-white hover:scale-[1.05] neon-border-magenta shadow-brand-vivid/40'}`}
-                >
-                  {isSent ? <Loader2 className="animate-spin" size={40} /> : (
-                    <>
-                      <Send size={32} /> Dispatch Proposal
-                    </>
-                  )}
-                </button>
+                 </div>
+                 <h3 className="text-6xl font-display font-black text-white uppercase tracking-tighter">Universal AI Architecture Hub</h3>
+                 <p className="text-slate-500 text-2xl font-accent max-w-xl mx-auto italic font-medium leading-relaxed">
+                   "El futuro de tu empresa está a un clic de distancia. Orquestamos la infraestructura que dominará el mercado."
+                 </p>
               </div>
             )}
           </div>
         </div>
       </div>
+
+      {showHelp && (
+        <div className="fixed inset-0 z-[300] flex items-center justify-center p-6">
+          <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-3xl" onClick={() => setShowHelp(false)}></div>
+          <div className="relative w-full max-w-3xl glass-card rounded-[56px] border border-white/10 p-16 shadow-3xl animate-in zoom-in-95 duration-500 overflow-hidden">
+             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-cyan to-brand-vivid"></div>
+             <button onClick={() => setShowHelp(false)} className="absolute top-10 right-10 text-slate-500 hover:text-white transition-colors p-4"><X size={40} /></button>
+             <h3 className="text-5xl font-display font-black text-white uppercase tracking-tighter mb-10 flex items-center gap-6">
+                <Sparkles className="text-brand-cyan" /> Universal AI Architect Support
+             </h3>
+             <div className="space-y-10">
+                <p className="text-slate-400 text-xl font-accent">Consulta sobre arquitecturas cloud, microservicios o presupuestos estimativos.</p>
+                <div className="flex gap-6">
+                   <input value={helpQuery} onChange={e => setHelpQuery(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleAIHelp()} placeholder="¿Qué stack recomiendas para un E-commerce masivo?" className="flex-1 bg-white/5 border border-white/10 rounded-3xl px-10 py-6 text-white text-lg outline-none focus:border-brand-cyan" />
+                   <button onClick={handleAIHelp} disabled={isHelpLoading} className="px-12 py-6 bg-brand-cyan text-brand-dark rounded-3xl font-display font-black uppercase text-sm hover:scale-105 active:scale-95 transition-all shadow-xl">CONSULTAR</button>
+                </div>
+                {helpResponse && (
+                  <div className="p-10 rounded-[40px] bg-white/5 border border-white/10 text-slate-200 text-lg leading-relaxed font-accent max-h-[400px] overflow-y-auto custom-scrollbar">
+                    <div className="flex items-center gap-4 mb-6 border-b border-white/10 pb-4">
+                       <Code size={20} className="text-brand-cyan" />
+                       <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Respuesta del Nodo AI</span>
+                    </div>
+                    {helpResponse}
+                  </div>
+                )}
+             </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
