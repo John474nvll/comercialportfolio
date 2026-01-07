@@ -1,11 +1,31 @@
-<div align="center">
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+# 🔥 DIGITAL SOLUTION - ENTERPRISE ECOSYSTEM
 
-  <h1>Built with AI Studio</h2>
+**👨‍💻 Desarrollador:** Johnatan Vallejo Marulanda  
+**🚀 Misión:** Transformar ambiciones complejas en arquitecturas digitales de alto rendimiento.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## 🛠 Tech Stack
+- **Frontend:** React 18 + Tailwind CSS + Vite
+- **AI:** Google Gemini API (Asistente Integrado)
+- **Icons:** Lucide React
+- **PWA:** Soporte nativo para instalación móvil
+- **Estética:** Carbon / Glassmorphism / Cyberpunk 2025
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 💼 Módulos Principales
+1. **Financial Hub:** Gestión de ingresos, recibos y transacciones.
+2. **Growth Engine:** Cotizador inteligente de presupuestos basado en servicios 360°.
+3. **AI Assistant:** Bot entrenado para resolver dudas sobre servicios de Marketing, SEO y Desarrollo.
+4. **Service Gateway:** Integración con PayPal, Wompi, Binance y Nequi.
 
-</div>
+## 🔐 Acceso Admin
+- **Correo:** `john474nvallejo@gmail.com`
+- **Pass:** `admin2025` (Entorno de desarrollo)
+
+## 📦 Instalación
+1. Clonar repositorio.
+2. `npm install`
+3. Configurar `.env` con `API_KEY` para Gemini.
+4. `npm start`
+
+---
+© 2025 Johnatan Vallejo Architect. High Performance Engineering.
