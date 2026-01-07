@@ -6,7 +6,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#020617">
   
-  <title>Universal Tech | Ultra-High Fidelity AI Architecture</title>
+  <!-- Primary SEO Meta Tags -->
+  <title>Johnatan Vallejo | Master Architect & Web Creator</title>
+  <meta name="title" content="Johnatan Vallejo | Creador de Webs & Desarrollador Senior UI/UX">
+  <meta name="description" content="Ingeniería galáctica para ecosistemas digitales. Especialista en diseño UI/UX, WordPress, Next.js y arquitecturas escalables con IA.">
+  <meta name="keywords" content="creador de webs, desarrollador web, wordpress medellin, next.js experto, design ui ux, diseño web profesional, programador medellin, inteligencia artificial negocios, facturacion electronica dian, software supermercados">
+  <meta name="author" content="Johnatan Vallejo Marulanda">
+  <meta name="robots" content="index, follow">
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Universal Business Technology",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Medellín",
+        "addressCountry": "CO"
+      },
+      "url": "https://universal-business.tech/",
+      "logo": "https://cdn-icons-png.flaticon.com/512/3665/3665923.png",
+      "sameAs": [
+        "https://www.linkedin.com/in/johnatan-vallejo-60938a190",
+        "https://github.com/johnvll/hv",
+        "https://www.instagram.com/johnncloudy/"
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Johnatan Vallejo Marulanda"
+      },
+      "serviceType": [
+        "Web Development",
+        "AI Solutions",
+        "Digital Marketing",
+        "SEO",
+        "Electronic Billing"
+      ]
+    }
+  </script>
+
+  <!-- PWA & Mobile Optimization -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Universal Tech">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3665/3665923.png">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://universal-business.tech/">
+  <meta property="og:title" content="Johnatan Vallejo | Creador de Webs & Desarrollador Senior UI/UX">
+  <meta property="og:description" content="Diseño y desarrollo de sitios web de alto impacto con integración de Inteligencia Artificial.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2022&auto=format&fit=crop">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -29,6 +82,8 @@
               emerald: '#00FF94',
               lime: '#A4FF00',
               wine: '#720026',
+              mandarina: '#FF8C00',
+              deepsea: '#001219',
               dark: '#020617',
               carbon: '#0a0a0a',
               soft: '#F8FAFC'
@@ -37,26 +92,35 @@
           animation: {
             'float-fast': 'float 3s ease-in-out infinite',
             'float-slow': 'float 8s ease-in-out infinite',
-            'nebula-spin': 'nebula-drift 180s linear infinite',
+            'star-drift': 'star-drift 200s linear infinite',
+            'nebula-pulse': 'nebula-pulse 10s ease-in-out infinite alternate',
+            'text-glow': 'text-glow 2s ease-in-out infinite alternate',
+            'slide-in-right': 'slideInRight 1s ease-out forwards',
             'shimmer-fast': 'shimmer 1.5s linear infinite',
-            'pulse-neon': 'pulse-neon 4s ease-in-out infinite',
           },
           keyframes: {
-            'nebula-drift': {
+            'star-drift': {
               '0%': { transform: 'scale(1) rotate(0deg)' },
-              '100%': { transform: 'scale(1.5) rotate(360deg)' },
+              '100%': { transform: 'scale(1.2) rotate(360deg)' },
             },
             'float': {
               '0%, 100%': { transform: 'translateY(0) scale(1)' },
-              '50%': { transform: 'translateY(-30px) scale(1.05)' },
+              '50%': { transform: 'translateY(-30px) scale(1.02)' },
+            },
+            'nebula-pulse': {
+              '0%': { filter: 'brightness(1) contrast(1)' },
+              '100%': { filter: 'brightness(1.5) contrast(1.1)' }
+            },
+            'text-glow': {
+              '0%': { 'text-shadow': '0 0 10px rgba(0, 223, 216, 0.4)' },
+              '100%': { 'text-shadow': '0 0 30px rgba(0, 223, 216, 0.8), 0 0 50px rgba(0, 223, 216, 0.4)' }
             },
             'shimmer': {
-              '0%': { 'background-position': '-200% 0' },
-              '100%': { 'background-position': '200% 0' }
+              '100%': { 'transform': 'translateX(100%)' }
             },
-            'pulse-neon': {
-              '0%, 100%': { opacity: '0.8', 'box-shadow': '0 0 10px #00DFD8' },
-              '50%': { opacity: '1', 'box-shadow': '0 0 40px #00DFD8' }
+            slideInRight: {
+              '0%': { transform: 'translateX(100%)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' }
             }
           }
         }
@@ -69,115 +133,111 @@
       --accent: #00DFD8;
       --bg: #020617;
       --text: #f8fafc;
+      --mandarina: #FF8C00;
     }
 
-    .light {
-      --accent: #007CF0;
-      --bg: #f8fafc;
-      --text: #020617;
+    body { 
+      background: var(--bg); 
+      color: var(--text); 
+      overflow-x: hidden; 
+      scroll-behavior: smooth; 
+      position: relative;
     }
 
-    body { background: var(--bg); color: var(--text); overflow-x: hidden; scroll-behavior: smooth; }
-
-    /* Neon Code City Effect */
-    .code-city-bg {
+    /* Noise Texture Overlay */
+    body::before {
+      content: "";
       position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 60%;
-      z-index: -1;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+      opacity: 0.05;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .galaxy-slider-container {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .galaxy-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 2s ease-in-out, transform 20s linear;
+      opacity: 0;
+      filter: brightness(0.4) saturate(1.2);
+    }
+
+    .galaxy-bg.active {
+      opacity: 1;
+      transform: scale(1.15) rotate(1deg);
+    }
+
+    .starfield-overlay {
+      position: absolute;
+      inset: -50%;
+      background-image: 
+        radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 40px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 300px 300px;
+      animation: star-drift 400s linear infinite;
       opacity: 0.2;
       pointer-events: none;
-      background: linear-gradient(transparent, var(--bg));
-      mask-image: linear-gradient(to top, black, transparent);
-    }
-    .building {
-      position: absolute;
-      bottom: 0;
-      background: repeating-linear-gradient(0deg, transparent, transparent 10px, var(--accent) 10px, var(--accent) 11px);
-      width: 100px;
-      border-top-left-radius: 8px;
-      border-top-right-radius: 8px;
-      box-shadow: 0 0 20px rgba(0, 223, 216, 0.1);
-      animation: pulse-neon 10s infinite alternate;
+      z-index: -1;
     }
 
     .glass-card {
-      background: rgba(15, 23, 42, 0.4);
-      backdrop-filter: blur(25px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      position: relative;
-    }
-    .light .glass-card {
-      background: rgba(255, 255, 255, 0.6);
-      border: 1px solid rgba(0, 0, 0, 0.05);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     }
 
-    .btn-buy {
-      background: linear-gradient(135deg, #00DFD8, #007CF0);
-      color: white;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 10px 40px -10px rgba(0, 223, 216, 0.5);
-    }
-    .btn-buy:hover {
-      transform: scale(1.05) translateY(-5px);
-      box-shadow: 0 20px 60px -10px rgba(0, 223, 216, 0.8);
+    .neon-glow-cyan {
+      box-shadow: 0 0 20px rgba(0, 223, 216, 0.2), 0 0 40px rgba(0, 223, 216, 0.1);
     }
 
-    /* Cinematic Loader */
-    .universal-loader {
-      position: fixed;
-      inset: 0;
-      background: #020617;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 1s ease;
+    .gradient-text-vibrant {
+      background: linear-gradient(135deg, #00DFD8, #FF0080, #7928CA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradient-flow 5s ease infinite;
     }
 
-    .code-text {
-      font-family: 'Fira Code', monospace;
-      font-size: 10px;
-      color: var(--accent);
-      opacity: 0.5;
+    @keyframes gradient-flow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
-    .reveal { opacity: 0; transform: translateY(50px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-    .reveal.active { opacity: 1; transform: translateY(0); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00DFD8; }
+    
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 223, 216, 0.5); border-radius: 10px; }
   </style>
-  <script type="importmap">
-  {
-    "imports": {
-      "react": "https://esm.sh/react@^19.2.3",
-      "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-      "react/": "https://esm.sh/react@^19.2.3/",
-      "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-      "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
-    }
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
   }
-  </script>
+}
+</script>
 </head>
 <body class="dark">
-  <div class="code-city-bg">
-    <div class="building" style="height: 400px; left: 10%; width: 120px;"></div>
-    <div class="building" style="height: 550px; left: 25%; width: 80px; animation-delay: 2s;"></div>
-    <div class="building" style="height: 300px; left: 45%; width: 150px; animation-delay: 4s;"></div>
-    <div class="building" style="height: 600px; left: 65%; width: 100px; animation-delay: 1s;"></div>
-    <div class="building" style="height: 450px; left: 85%; width: 130px; animation-delay: 3s;"></div>
-  </div>
   <div id="root"></div>
-  <script>
-    window.addEventListener('scroll', () => {
-      document.querySelectorAll('.reveal').forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
-      });
-    });
-  </script>
 </body>
 </html>

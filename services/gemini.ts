@@ -1,91 +1,74 @@
 
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 
 const SYSTEM_INSTRUCTION = `
-Eres el "Universal Business Technology Architect", una inteligencia avanzada de grado empresarial con sede en Medellín, Colombia. 
-Tu misión es diseñar arquitecturas digitales de alto impacto, ecosistemas de IA y estrategias de crecimiento para empresas globales.
-
-Cuando generas una PROPUESTA CORPORATIVA:
-- Debes devolver un JSON válido.
-- Tono: Visionario, técnico y ejecutivo.
-- Siempre menciona a "Johnatan Vallejo" como el Arquitecto Líder.
-
-Cuando actúas como ASISTENTE DE AYUDA:
-- Explica términos técnicos de forma sencilla pero profesional.
-- Guía al usuario sobre qué servicios necesita según su industria.
+Eres el "Digital Solution Master Architect". Una IA de grado 5 especializada en ingeniería de software, SEO avanzado y crecimiento empresarial.
+Tu tono es analítico, profesional y orientado a resultados de alta fidelidad.
+Siempre que hables de código, utiliza estándares modernos (React 19, Next.js 15, TypeScript).
+Siempre menciona a "Johnatan Vallejo" como el líder técnico detrás de estas soluciones.
 `;
 
+const aiClient = () => new GoogleGenAI({ apiKey: process.env.API_KEY });
+
 /**
- * Generate a technical architecture proposal using the complex text model gemini-3-pro-preview.
+ * Repara y optimiza código fuente enviado por el usuario.
  */
-export const generateArchitectureProposal = async (name: string, company: string, requirements: string) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+export const repairSourceCode = async (code: string, context: string) => {
+  const ai = aiClient();
   const response = await ai.models.generateContent({
     model: 'gemini-3-pro-preview',
-    contents: `Genera una propuesta técnica para ${name} de la empresa ${company}. Requerimientos: ${requirements}.
-    Responde estrictamente en formato JSON con estas propiedades:
-    {
-      "title": "Nombre Impactante",
-      "summary": "Resumen ejecutivo",
-      "deliverables": ["Lista de 4 entregables"],
-      "techStack": ["Lista de 4 tecnologías"],
-      "priceRange": "Rango en USD",
-      "timeline": "Tiempo de ejecución"
-    }`,
+    contents: `Analiza y repara este código siguiendo los estándares de Digital Solution. 
+    Contexto: ${context}
+    Código: 
+    \`\`\`
+    ${code}
+    \`\`\`
+    Devuelve la explicación del error y el código corregido.`,
     config: {
       systemInstruction: SYSTEM_INSTRUCTION,
-      responseMimeType: "application/json",
-      temperature: 0.9,
+      temperature: 0.3,
     },
   });
-  
-  try {
-    // Accessing text property directly as per latest SDK guidelines
-    const text = response.text;
-    return text ? JSON.parse(text) : null;
-  } catch (e) {
-    console.error("Error parsing AI proposal", e);
-    return null;
-  }
+  return response.text;
 };
 
 /**
- * Provides AI-driven technical support and terminology explanation.
+ * Genera contenido publicitario y estratégico para el Dashboard.
  */
-export const getAIHelp = async (query: string) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+export const generateMarketingContent = async (topic: string) => {
+  const ai = aiClient();
   const response = await ai.models.generateContent({
     model: 'gemini-3-flash-preview',
-    contents: `El usuario necesita ayuda con: ${query}. Brinda una explicación rápida y profesional.`,
+    contents: `Genera una estrategia de contenido y 3 posts publicitarios (IG/LI) sobre: ${topic}. 
+    Incluye ganchos de venta potentes y hashtags de alta conversión.`,
     config: {
       systemInstruction: SYSTEM_INSTRUCTION,
+      temperature: 0.9,
+    },
+  });
+  return response.text;
+};
+
+/**
+ * Construye la estructura JSON de un nuevo módulo o web app.
+ */
+export const generateAppPrototype = async (prompt: string) => {
+  const ai = aiClient();
+  const response = await ai.models.generateContent({
+    model: 'gemini-3-flash-preview',
+    contents: `Crea un prototipo de estructura de datos para una aplicación basada en: ${prompt}.
+    Devuelve un JSON con: { "name": "", "modules": [], "techStack": [], "features": [] }`,
+    config: {
+      systemInstruction: SYSTEM_INSTRUCTION,
+      responseMimeType: "application/json",
       temperature: 0.7,
     },
   });
   return response.text;
 };
 
-/**
- * Generates strategic content for growth and social presence.
- */
-export const generateGrowthContent = async (topic: string, platform: string) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-  const response = await ai.models.generateContent({
-    model: 'gemini-3-flash-preview',
-    contents: `Crea contenido estratégico para ${platform} sobre ${topic}.`,
-    config: {
-      systemInstruction: SYSTEM_INSTRUCTION,
-      temperature: 1,
-    },
-  });
-  return response.text;
-};
-
-/**
- * Creates a persistent chat session for the virtual architect agent.
- */
 export const getGeminiChatSession = () => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = aiClient();
   return ai.chats.create({
     model: 'gemini-3-flash-preview',
     config: {
@@ -93,4 +76,36 @@ export const getGeminiChatSession = () => {
       temperature: 0.8,
     },
   });
+};
+
+/**
+ * Provee ayuda técnica sobre temas específicos.
+ */
+export const getAIHelp = async (query: string) => {
+  const ai = aiClient();
+  const response = await ai.models.generateContent({
+    model: 'gemini-3-flash-preview',
+    contents: `Responde a la siguiente consulta técnica sobre desarrollo web, SEO o marketing digital de forma concisa y profesional: ${query}`,
+    config: {
+      systemInstruction: SYSTEM_INSTRUCTION,
+      temperature: 0.5,
+    },
+  });
+  return response.text;
+};
+
+export const generateArchitectureProposal = async (name: string, company: string, requirements: string) => {
+  const ai = aiClient();
+  const response = await ai.models.generateContent({
+    model: 'gemini-3-pro-preview',
+    contents: `Propuesta para ${name} de ${company}: ${requirements}.
+    Responde en formato JSON puro con esta estructura: 
+    { "title": "", "summary": "", "deliverables": [], "techStack": [], "priceRange": "", "timeline": "" }`,
+    config: {
+      systemInstruction: SYSTEM_INSTRUCTION,
+      responseMimeType: "application/json",
+      temperature: 0.9,
+    },
+  });
+  return response.text;
 };

@@ -1,17 +1,32 @@
 
 {
-  "short_name": "DigitalSolution",
-  "name": "Johnatan | Digital Solution Fullstack",
+  "short_name": "Universal",
+  "name": "Universal Business Technology",
+  "description": "Portafolio y Hub de Arquitectura Digital de Johnatan Vallejo. Engineering for Global Scale.",
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/3665/3665923.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3665/3665923.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3665/3665923.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#020617",
-  "background_color": "#020617"
+  "background_color": "#020617",
+  "orientation": "portrait",
+  "scope": "/"
 }

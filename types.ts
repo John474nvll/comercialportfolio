@@ -39,6 +39,8 @@ export interface Service {
   icon: string;
   accent: string;
   image: string;
+  priceUsd: string;
+  priceCop: string;
 }
 
 export interface Project {
@@ -48,19 +50,43 @@ export interface Project {
   category: string;
   image: string;
   description?: string;
+  techStack?: string[];
   stats?: { label: string; value: string }[];
 }
 
-export interface Testimonial {
+export interface CatalogItem {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  priceUsd: string;
+  priceCop: string;
+  originalPriceUsd?: string;
+  discountTag?: string;
+  image: string;
+  features: string[];
+  accent: string;
+  templateType: 'Ecommerce' | 'AI Bot' | 'Dashboard' | 'Protocol' | 'Web App' | 'SaaS' | 'SEO';
+}
+
+export interface Invoice {
+  id: string;
+  orderId: string;
+  clientName: string;
+  clientEmail: string;
+  productName: string;
+  amount: string;
+  amountUsd: string;
+  amountCop: string;
+  paymentMethod: string;
+  date: string;
+  status: 'Paid' | 'Pending' | 'Cancelled';
+}
+
+export interface Brand {
   id: string;
   name: string;
-  role: string;
-  company: string;
-  content: string;
-  rating: number;
-  avatar: string;
-  country: string;
-  flagUrl: string;
+  logo: string;
 }
 
 export interface PaymentConfig {
@@ -70,49 +96,6 @@ export interface PaymentConfig {
   nubankAccount: string;
   stripeKey: string;
   mercadopagoLink: string;
-}
-
-export interface SiteConfig {
-  siteTitle: string;
-  heroText: string;
-  accentColor: string;
-  brandName: string;
-  footerText: string;
-}
-
-export interface SubPage {
-  id: string;
-  slug: string;
-  title: string;
-  sections: {
-    type: 'hero' | 'text' | 'image' | 'services' | 'contact';
-    content: any;
-  }[];
-}
-
-export interface SEOData {
-  title: string;
-  description: string;
-  keywords: string;
-  ogImage: string;
-}
-
-export interface SocialPost {
-  id: string;
-  platform: 'Instagram' | 'LinkedIn' | 'X';
-  content: string;
-  status: 'Draft' | 'Published';
-  date: string;
-}
-
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: 'client' | 'admin';
-  avatar?: string;
-  company?: string;
-  lastLogin?: string;
 }
 
 export interface Order {
@@ -126,19 +109,57 @@ export interface Order {
   status: 'Lead' | 'Cotizado' | 'Facturado' | 'Finalizado';
 }
 
-export type AppView = 'landing' | 'dashboard' | 'module' | 'subpage';
+export type AppView = 'landing' | 'dashboard' | 'module' | 'invoice' | 'shop';
 
 export interface ModuleData {
-  type: 'service' | 'project';
+  type: 'service' | 'project' | 'product';
   id: string;
   title: string;
   content: string;
   image: string;
+  priceUsd?: string;
+  priceCop?: string;
+  originalPriceUsd?: string;
   details?: string[];
   link?: string;
 }
 
-// Added missing DesignService interface used in components/Design.tsx
+export interface SiteConfig {
+  siteTitle: string;
+  heroText: string;
+  accentColor: string;
+  brandName: string;
+  footerText: string;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: 'client' | 'admin';
+  avatar?: string;
+  company?: string;
+  lastLogin?: string;
+}
+
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  content: string;
+  rating: number;
+  avatar: string;
+  country: string;
+  flagUrl: string;
+  historyYears: string;
+  projectImage: string;
+  paymentMethod: string;
+  verifiedAmountUsd: string;
+  verifiedAmountCop: string;
+}
+
+// Added missing DesignService interface
 export interface DesignService {
   title: string;
   category: string;

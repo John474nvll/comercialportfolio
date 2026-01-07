@@ -16,7 +16,7 @@ export const Contact: React.FC = () => {
     e.preventDefault();
     setStatus('ESTABLISHING CONNECTION...');
     
-    // Simulación de envío backend
+    // WhatsApp Number: +57 319 736 8698
     setTimeout(() => {
       const waMessage = `🚀 *NUEVA PROPUESTA DE PROYECTO*\n\n👤 *Lead:* ${formData.name}\n📧 *Email:* ${formData.email}\n\n📝 *Mensaje:* ${formData.message}\n\n_Origen: Johnatan Digital Portfolio_`;
       
@@ -198,7 +198,7 @@ export const Contact: React.FC = () => {
             <div className="mt-16 flex justify-center gap-4">
                {[
                  { icon: <Linkedin size={24} />, color: 'hover:text-brand-blue', label: 'LinkedIn', url: 'https://www.linkedin.com/in/johnatan-vallejo-60938a190' },
-                 { icon: <Github size={24} />, color: 'hover:text-brand-cyan', label: 'GitHub', url: 'https://github.com/johnvll/hv' },
+                 { icon: <Github size={24} />, color: 'hover:text-brand-cyan', label: 'GitHub', url: 'https://github.com/jclouds312' },
                  { icon: <Instagram size={24} />, color: 'hover:text-brand-pink', label: 'Instagram', url: 'https://www.instagram.com/johnncloudy/' }
                ].map((social, i) => (
                  <a 
