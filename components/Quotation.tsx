@@ -1,10 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { 
-  Calculator, CheckCircle, Smartphone, Layout, Database, 
-  Cpu, ShoppingBag, Zap, ArrowRight, Search, BarChart4, 
-  MessageSquareCode, Globe, ShieldCheck, CreditCard,
-  Loader2
+  Calculator, CheckCircle, ShoppingBag, Zap, 
+  ArrowRight, Search, BarChart4, MessageSquareCode, 
+  Globe, ShieldCheck, CreditCard, Loader2, Layout
 } from 'lucide-react';
 
 interface QuotationService {
@@ -27,20 +26,20 @@ export const Quotation: React.FC = () => {
 
   const services: QuotationService[] = [
     { 
-      id: 'seo_core', 
-      label: 'SEO Core & Ranking', 
+      id: 'marketing', 
+      label: 'Growth & SEO', 
       price: 300, 
-      description: 'Ingeniería SEO avanzada para dominar los primeros puestos de Google y Bing.',
-      icon: <Search size={32} />, 
+      description: 'Pauta y posicionamiento orgánico avanzado.',
+      icon: <BarChart4 size={24} />, 
       accent: 'pink',
-      image: 'https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=2062'
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015'
     },
     { 
       id: 'cms', 
       label: 'CMS Ecosystem', 
       price: 150, 
-      description: 'Implementación experta en WP, Wix, Shopify y Tienda Nube.',
-      icon: <Layout size={32} />, 
+      description: 'WordPress, Wix, Shopify y Tienda Nube.',
+      icon: <Layout size={24} />, 
       accent: 'blue',
       image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072'
     },
@@ -48,8 +47,8 @@ export const Quotation: React.FC = () => {
       id: 'bots', 
       label: 'AI Bots (WA)', 
       price: 400, 
-      description: 'Agentes inteligentes con WhatsApp Cloud API y Meta.',
-      icon: <MessageSquareCode size={32} />, 
+      description: 'WhatsApp Cloud API con agentes inteligentes.',
+      icon: <MessageSquareCode size={24} />, 
       accent: 'emerald',
       image: 'https://images.unsplash.com/photo-1531746790731-6c087fecd05a?q=80&w=2010'
     },
@@ -57,8 +56,8 @@ export const Quotation: React.FC = () => {
       id: 'ecom', 
       label: 'E-commerce Pro', 
       price: 550, 
-      description: 'Tiendas de alto rendimiento con pasarelas integradas.',
-      icon: <ShoppingBag size={32} />, 
+      description: 'Tiendas de alto rendimiento con pagos.',
+      icon: <ShoppingBag size={24} />, 
       accent: 'purple',
       image: 'https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=2089'
     },
@@ -66,8 +65,8 @@ export const Quotation: React.FC = () => {
       id: 'web', 
       label: 'Corporate Web', 
       price: 250, 
-      description: 'Sitios web corporativos con diseño minimalista y ultra rápido.',
-      icon: <Globe size={32} />, 
+      description: 'Diseño minimalista corporativo ultra rápido.',
+      icon: <Globe size={24} />, 
       accent: 'cyan',
       image: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070'
     },
@@ -75,8 +74,8 @@ export const Quotation: React.FC = () => {
       id: 'api', 
       label: 'Advanced Core', 
       price: 350, 
-      description: 'Infraestructura API, Webhooks y microservicios robustos.',
-      icon: <Zap size={32} />, 
+      description: 'Webhooks y microservicios robustos.',
+      icon: <Zap size={24} />, 
       accent: 'amber',
       image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc51?q=80&w=2013'
     },
@@ -98,109 +97,72 @@ export const Quotation: React.FC = () => {
 
   const handleQuote = async () => {
     if (!name || !email || selectedServices.length === 0) return;
-    
     setIsProcessing(true);
-    
-    // Simulación de conexión a Backend & APIs de Pago
     setTimeout(() => {
-      const servicesText = selectedServices.map(id => services.find(s => s.id === id)?.label).join(', ');
-      const msg = `🚀 *NUEVA COTIZACIÓN SISTEMA DIGITAL*\n\n👤 *Cliente:* ${name}\n📧 *Email:* ${email}\n\n🛠 *Servicios:* ${servicesText}\n💰 *Inversión:* $${total} USD\n\n_Estado: Pendiente de Confirmación de Pago_`;
-      
       setIsProcessing(false);
       setIsSuccess(true);
-      
+      const msg = `🚀 NUEVA COTIZACIÓN: ${name} solicita ${selectedServices.length} servicios por $${total} USD.`;
       setTimeout(() => {
         window.open(`https://wa.me/573197368698?text=${encodeURIComponent(msg)}`, '_blank');
         setIsSuccess(false);
-      }, 2000);
-    }, 2500);
+      }, 1500);
+    }, 2000);
   };
 
-  const colors: Record<string, string> = {
-    pink: 'from-pink-500 to-rose-600 border-pink-500/50 text-pink-400',
-    blue: 'from-blue-500 to-indigo-600 border-blue-500/50 text-blue-400',
-    emerald: 'from-emerald-500 to-teal-600 border-emerald-500/50 text-emerald-400',
-    purple: 'from-purple-500 to-violet-600 border-purple-500/50 text-purple-400',
-    cyan: 'from-cyan-500 to-sky-600 border-cyan-500/50 text-cyan-400',
-    amber: 'from-amber-500 to-orange-600 border-amber-500/50 text-amber-400',
+  const getAccentClass = (accent: string) => {
+    const classes: Record<string, string> = {
+      pink: 'border-brand-pink text-brand-pink',
+      blue: 'border-brand-blue text-brand-blue',
+      emerald: 'border-brand-emerald text-brand-emerald',
+      purple: 'border-brand-purple text-brand-purple',
+      cyan: 'border-brand-cyan text-brand-cyan',
+      amber: 'border-brand-amber text-brand-amber',
+    };
+    return classes[accent] || '';
   };
 
   return (
-    <div className="py-40 px-6 relative overflow-hidden bg-carbon">
-      {/* Background Decorative Elements */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-purple/5 blur-[150px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-cyan/5 blur-[120px] rounded-full pointer-events-none"></div>
-
-      <div className="section-wrapper relative z-10">
-        <div className="flex flex-col items-center text-center mb-24 space-y-8">
-          <div className="inline-flex items-center gap-3 px-8 py-3 rounded-full glass-card border-white/10 text-brand-purple text-[11px] font-black uppercase tracking-[0.5em] shadow-2xl animate-pulse">
-            <Calculator size={16} /> Business Unit Estimator v4.0
+    <div id="quotation" className="py-24 px-5 bg-carbon relative">
+      <div className="section-wrapper">
+        <div className="text-center mb-16 space-y-4">
+          <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full glass-card border-white/10 text-brand-purple text-[10px] font-black uppercase tracking-widest shadow-lg">
+            <Calculator size={14} /> Estimator v4.0
           </div>
-          <h3 className="text-6xl md:text-9xl font-display font-black text-white tracking-tighter uppercase leading-[0.85]">
-            Scale your<br />
-            <span className="gradient-text-vibrant italic">Ecosystem</span>
-          </h3>
-          <p className="text-slate-400 max-w-2xl mx-auto font-medium text-xl leading-relaxed">
-            Selecciona los módulos de arquitectura para tu negocio. Generamos una propuesta técnica vinculada a nuestras pasarelas de pago automáticas.
-          </p>
+          <h2 className="text-4xl md:text-7xl font-display font-black text-white uppercase tracking-tighter">
+            Build your <span className="gradient-text-vibrant italic">Stack</span>
+          </h2>
+          <p className="text-slate-400 max-w-lg mx-auto text-sm md:text-lg font-medium">Selecciona tus módulos y obtén un presupuesto inmediato.</p>
         </div>
 
-        {/* Improved Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {services.map((s) => (
             <div
               key={s.id}
               onClick={() => toggleService(s.id)}
-              className={`group relative h-[450px] rounded-[64px] border-2 transition-all duration-700 cursor-pointer overflow-hidden transform hover:-translate-y-4 ${
+              className={`group relative h-[380px] md:h-[450px] rounded-[40px] border-2 transition-all duration-500 cursor-pointer overflow-hidden ${
                 selectedServices.includes(s.id)
-                ? `border-${s.accent}-500 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] ring-4 ring-${s.accent}-500/20`
-                : 'border-white/5 hover:border-white/20'
+                ? `${getAccentClass(s.accent)} ring-4 ring-opacity-20 shadow-2xl scale-[1.02]`
+                : 'border-white/5 grayscale group-hover:grayscale-0'
               }`}
             >
-              {/* Card Image Background */}
-              <div className="absolute inset-0 z-0">
-                <img 
-                  src={s.image} 
-                  alt={s.label} 
-                  className={`w-full h-full object-cover transition-all duration-1000 ${
-                    selectedServices.includes(s.id) ? 'scale-110 brightness-75' : 'scale-100 brightness-50 grayscale group-hover:grayscale-0 group-hover:brightness-75'
-                  }`} 
-                />
-                <div className={`absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent ${
-                  selectedServices.includes(s.id) ? 'opacity-90' : 'opacity-70 group-hover:opacity-85'
-                }`}></div>
-              </div>
-
-              {/* Content */}
-              <div className="relative z-10 h-full p-12 flex flex-col justify-between">
+              <img src={s.image} className="absolute inset-0 w-full h-full object-cover brightness-[0.4]" alt={s.label} />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent p-8 flex flex-col justify-between z-10">
                 <div className="flex justify-between items-start">
-                  <div className={`p-6 rounded-[32px] bg-slate-950/60 backdrop-blur-xl border border-white/10 ${colors[s.accent].split(' ')[2]} shadow-2xl transform group-hover:rotate-12 transition-transform duration-500`}>
+                  <div className={`p-4 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-white/10 ${selectedServices.includes(s.id) ? 'text-white' : 'text-slate-400'}`}>
                     {s.icon}
                   </div>
                   {selectedServices.includes(s.id) && (
-                    <div className="bg-white rounded-full p-2 shadow-[0_0_20px_#fff]">
-                      <CheckCircle className="text-slate-950" size={24} />
-                    </div>
+                    <div className="bg-white rounded-full p-1.5 shadow-lg"><CheckCircle className="text-slate-950" size={18} /></div>
                   )}
                 </div>
-
-                <div className="space-y-4">
-                  <h4 className="text-4xl font-display font-black text-white uppercase tracking-tighter leading-none">
-                    {s.label}
-                  </h4>
-                  <p className="text-slate-300 text-sm font-medium leading-relaxed line-clamp-2 group-hover:line-clamp-none transition-all duration-500">
-                    {s.description}
-                  </p>
-                  <div className="pt-6 border-t border-white/10 flex justify-between items-end">
-                    <div>
-                      <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 mb-1">Módulo Base</p>
-                      <p className="text-3xl font-display font-black text-white tracking-tighter">
-                        ${s.price} <span className="text-sm font-medium text-slate-500 uppercase">USD</span>
-                      </p>
-                    </div>
-                    <div className={`text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full border border-white/10 bg-white/5 ${selectedServices.includes(s.id) ? 'bg-white text-slate-950 font-black' : 'text-slate-400'}`}>
+                <div className="space-y-2">
+                  <h4 className="text-3xl font-display font-black text-white uppercase tracking-tighter">{s.label}</h4>
+                  <p className="text-slate-400 text-xs font-medium leading-snug">{s.description}</p>
+                  <div className="pt-4 border-t border-white/10 flex justify-between items-end">
+                    <p className="text-2xl font-display font-black text-white">${s.price} <span className="text-[10px] text-slate-500 uppercase">USD</span></p>
+                    <span className={`text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border ${selectedServices.includes(s.id) ? 'bg-white text-slate-950 border-white' : 'border-white/10 text-slate-500'}`}>
                       {selectedServices.includes(s.id) ? 'Incluido' : 'Seleccionar'}
-                    </div>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -208,101 +170,42 @@ export const Quotation: React.FC = () => {
           ))}
         </div>
 
-        {/* Summary & Checkout Section */}
-        <div className="glass-card p-12 md:p-24 rounded-[80px] border border-white/10 relative overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)]">
-          {/* Internal Shimmer effect */}
-          <div className="absolute top-0 left-[-100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/[0.03] to-transparent skew-x-[-25deg] pointer-events-none group-hover:left-[150%] transition-all duration-[2000ms]"></div>
-          
-          <div className="flex flex-col lg:flex-row gap-20 items-center relative z-10">
-            <div className="flex-1 space-y-12 w-full">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-4">
-                  <label className="text-[11px] font-black uppercase tracking-[0.4em] text-slate-500 ml-6">Identidad / Empresa</label>
-                  <div className="relative">
-                     <input 
-                        type="text" 
-                        placeholder="John Doe / Tech Inc"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        className="w-full bg-slate-900/50 border border-white/10 rounded-[32px] px-10 py-7 text-xl text-white outline-none font-bold focus:border-brand-purple transition-all placeholder:text-slate-700"
-                      />
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  <label className="text-[11px] font-black uppercase tracking-[0.4em] text-slate-500 ml-6">Canal de Contacto (Email)</label>
-                  <input 
-                    type="email" 
-                    placeholder="direct@business.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-slate-900/50 border border-white/10 rounded-[32px] px-10 py-7 text-xl text-white outline-none font-bold focus:border-brand-blue transition-all placeholder:text-slate-700"
-                  />
-                </div>
+        <div className="glass-card rounded-[40px] md:rounded-[60px] p-8 md:p-16 border border-white/10 shadow-3xl">
+          <div className="flex flex-col lg:flex-row gap-10 items-center">
+            <div className="flex-1 w-full space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <input 
+                  type="text" placeholder="Nombre / Empresa" value={name} onChange={(e) => setName(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white font-bold outline-none focus:border-brand-purple"
+                />
+                <input 
+                  type="email" placeholder="Email Contacto" value={email} onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white font-bold outline-none focus:border-brand-blue"
+                />
               </div>
-              
-              <div className="flex flex-col md:flex-row items-center gap-10 p-12 rounded-[48px] bg-white/[0.02] border border-white/5 relative group">
-                 <div className="absolute inset-0 bg-brand-purple/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-[48px]"></div>
-                 <div className="w-24 h-24 rounded-[32px] bg-gradient-to-br from-brand-purple to-brand-blue flex items-center justify-center text-5xl shadow-[0_20px_40px_rgba(168,85,247,0.3)] animate-float">
-                   💳
-                 </div>
-                 <div className="flex-1 text-center md:text-left">
-                    <p className="text-[12px] font-black uppercase tracking-[0.5em] text-slate-500 mb-2">Presupuesto Proyectado</p>
-                    <div className="flex flex-wrap justify-center md:justify-start items-baseline gap-4">
-                      <span className="text-7xl md:text-8xl font-display font-black text-white tracking-tighter">${total}</span>
-                      <span className="text-2xl font-display font-black text-brand-cyan tracking-widest">USD</span>
-                    </div>
-                 </div>
-                 <div className="flex gap-4">
-                    <div className="p-4 glass-card rounded-2xl border-white/5 opacity-50"><ShieldCheck size={20} className="text-brand-emerald" /></div>
-                    <div className="p-4 glass-card rounded-2xl border-white/5 opacity-50"><CreditCard size={20} className="text-brand-blue" /></div>
-                 </div>
+              <div className="bg-white/5 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-6 border border-white/5">
+                <div className="text-center md:text-left flex-1">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">Total Estimado</p>
+                  <p className="text-6xl font-display font-black text-white tracking-tighter">${total} <span className="text-sm font-medium text-brand-cyan">USD</span></p>
+                </div>
+                <div className="flex gap-4">
+                  <ShieldCheck className="text-brand-emerald" size={24} />
+                  <CreditCard className="text-brand-blue" size={24} />
+                </div>
               </div>
             </div>
 
-            <div className="w-full lg:w-auto flex flex-col items-center gap-6">
-              <button 
-                onClick={handleQuote}
-                disabled={!name || !email || selectedServices.length === 0 || isProcessing || isSuccess}
-                className={`relative w-full lg:w-[350px] py-10 rounded-[40px] font-display font-black text-2xl uppercase tracking-widest transition-all duration-500 shadow-2xl flex items-center justify-center gap-6 overflow-hidden
-                  ${isSuccess 
-                    ? 'bg-brand-emerald text-white scale-105' 
-                    : 'bg-white text-slate-950 hover:scale-105 active:scale-95 disabled:opacity-20 disabled:grayscale'
-                  }`}
-              >
-                {isProcessing ? (
-                  <>
-                    <Loader2 className="animate-spin" size={32} />
-                    <span>Conectando...</span>
-                  </>
-                ) : isSuccess ? (
-                  <>
-                    <CheckCircle size={32} />
-                    <span>Enviado</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Procesar</span>
-                    <ArrowRight size={28} />
-                  </>
-                )}
-                
-                {/* Internal Shimmer for button */}
-                <div className="absolute top-0 left-[-100%] w-[100%] h-full bg-gradient-to-r from-transparent via-slate-950/5 to-transparent skew-x-[-25deg] animate-shimmer"></div>
-              </button>
-              
-              <div className="flex items-center gap-4 text-slate-600 font-black text-[9px] uppercase tracking-[0.4em]">
-                 <span className="w-2 h-2 rounded-full bg-brand-emerald shadow-[0_0_8px_#10b981]"></span>
-                 Gateway API Secured 256-bit
-              </div>
-            </div>
+            <button 
+              onClick={handleQuote}
+              disabled={!name || !email || selectedServices.length === 0 || isProcessing}
+              className={`w-full lg:w-80 py-8 rounded-3xl font-display font-black text-xl uppercase tracking-widest transition-all shadow-2xl flex items-center justify-center gap-4 ${
+                isSuccess ? 'bg-brand-emerald text-white' : 'bg-white text-slate-950 active:scale-95 disabled:opacity-20'
+              }`}
+            >
+              {isProcessing ? <Loader2 className="animate-spin" size={24} /> : isSuccess ? <CheckCircle size={24} /> : 'Procesar'}
+              {!isProcessing && !isSuccess && <ArrowRight size={20} />}
+            </button>
           </div>
-        </div>
-
-        {/* Footer Payment logos */}
-        <div className="mt-20 flex flex-wrap justify-center gap-12 opacity-30 grayscale hover:grayscale-0 transition-all duration-700">
-           {['PayPal', 'Binance Pay', 'Stripe', 'Wompi', 'Nequi', 'Western Union'].map((pay) => (
-             <span key={pay} className="font-display font-black text-xl text-white tracking-tighter uppercase">{pay}</span>
-           ))}
         </div>
       </div>
     </div>

@@ -1,8 +1,9 @@
 {
-  "name": "portfolioComercial",
-  "description": "🔥 𝗗 𝗜 𝗚 𝗜 𝗧 𝗔 𝗟 — 𝗦 𝗢 𝗟 𝗨 𝗧 𝗜 𝗢 𝗡 \n👨‍💻 J O H N A T A N  \n F U L L S T A C K  D E V E L O P E R\n\n📧 Email: john474nvallejo@gmail.com\n🐙 GitHub: github.com/jclouds312\n\n\n🎯 𝗦𝗘𝗥𝗩𝗜𝗖𝗜𝗢𝗦 𝗣𝗔𝗥𝗔 𝗘𝗠𝗣𝗥𝗘𝗦𝗔𝗦 & 𝗘𝗠𝗣𝗥𝗘𝗡𝗗𝗘𝗗𝗢𝗥𝗘𝗦\n\n💻 Websites Profesionales / Landing Pages\n• Diseño premium • SEO optimizado • Rendimiento extremo\n\n🛒 E-commerce / Tiendas Online\n• Pagos con Nequi • Wompi • Davivienda • PayPal • Mercado Pago\n\n📱 Apps Móviles / PWA\n• iOS – Android – Apps empresariales – Apps internas\n\n📊 Dashboards Empresariales / CRM\n• Paneles de control • Análisis en tiempo real • Usuarios/Roles\n\n🔌 APIs & Conectores Avanzados\n• WhatsApp Cloud API • Twilio • Firebase • Meta\n• Webhooks • Microservicios • Integraciones a medida\n\n🤖 Automatizaciones Inteligentes\n• Bots de ventas • Soporte automático • CRM conectado • IA\n\n🌐 𝗣𝗥𝗢𝗬𝗘𝗖𝗧𝗢𝗦 𝗘𝗡 𝗣𝗥𝗢𝗗𝗨𝗖𝗖𝗜𝗢́𝗡\n\n🧱 Constructora\nhttps://constructora-ten.vercel.app\n\n🖥 Portafolio Profesional\nhttps://portfolio-johnatan-vallejo.vercel.app\n\n🏢 Universal Business Technology\nhttps://universal-bussines-technology.vercel.app\n\n📈 Dashboard Empresarial\nhttps://bd-fitebase-beecar-dmfm.vercel.app/dashboard\n\n⚡ API Services Panel\nhttps://apinew-v3as.vercel.app\n\n\n📩 𝗖𝗢𝗡𝗧𝗔́𝗖𝗧𝗔𝗠𝗘\nCuéntame tu proyecto y preparo una propuesta con tiempos + costos.\n\n📞 WhatsApp: +57 319 736 8698\n📧 Correo: john474nvallejo@gmail.com\n🐙 GitHub: github.com/jclouds312\n\n✨ Desarrollo soluciones digitales escalables, rápidas y listas para producción.\n\nhttps://apis-whatsapp-twilio-voz-agent-v99t.vercel.app/dashboard\n\nwordpres https://seo-end-point-wp-z139.vercel.app/\n\n\nredes sociales \nhttps://whats--bussinestechnol.replit.app/\n\njuego web\nhttps://task-master-pro-copy-06fde119.base44.app/?is_new_user=true\n\n\n💳 𝗠 É 𝗧 𝗢 𝗗 𝗢 𝗦 — 𝗗 𝗘 — 𝗣 𝗔 𝗚 𝗢\n\n🟦 PayPal\n🔗 https://paypal.me/johnatandeveloper\n\n🟧 Western Union\n👤 Nombre: Johnatan Vallejo Marulanda\n🏦 Cuenta Ahorros: 01735600000638343\n🪪 Cédula: 1036931498\n\n🟣 Binance (Crypto)\n🆔 Binance ID: 721869741\n\n🟡 Nequi\n📱 320 543 4546\n\n🟩 Bancolombia (Ahorros)\n🏦 Cuenta: 02400000208\n\n\nnubak\n\nTitular:\nJohnatan Vallejo Marulanda\nNúmero de cuenta:\n50822348\nCC: 1036931498\n\nwompi\n\nhttps://checkout.wompi.pa/l/test_VPOS_yJ8ob0\n\n",
+  "name": "DigitalSolutionPro",
+  "description": "Enterprise-grade digital solutions architecture by Johnatan Vallejo.",
   "requestFramePermissions": [
     "camera",
-    "microphone"
+    "microphone",
+    "geolocation"
   ]
 }

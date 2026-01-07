@@ -1,9 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { 
-  Rocket, ArrowRight, Zap, ChevronRight, ChevronLeft, 
-  ShieldCheck, Star, Users, TrendingUp, Sparkles,
-  Bot, ShoppingCart, Code2, Search
+  Rocket, ArrowRight, Sparkles, 
+  Bot, ShoppingCart, TrendingUp, Code2, 
+  Star
 } from 'lucide-react';
 
 export const Hero: React.FC = () => {
@@ -11,181 +11,130 @@ export const Hero: React.FC = () => {
 
   const galleryImages = [
     { 
-      src: 'https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=2062', 
-      alt: 'SEO Core Mastery', 
-      tag: 'SEO CORE',
-      title: 'Domina los Buscadores',
-      desc: 'No solo es tráfico, es autoridad. Escalamos tu ranking en Google con ingeniería SEO de precisión.'
-    },
-    { 
       src: 'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070&auto=format&fit=crop', 
-      alt: 'AI-Powered Sales Machines', 
-      tag: 'AUTOMATION CORE',
+      tag: 'AUTOMATION',
       title: 'Vende mientras duermes',
-      desc: 'Implementamos bots de IA que cierran ventas 24/7 en WhatsApp y Web.'
+      desc: 'Bots de IA que cierran ventas 24/7.'
     },
     { 
       src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop', 
-      alt: 'High Performance E-commerce', 
-      tag: 'GROWTH ENGINE',
+      tag: 'GROWTH',
       title: 'E-commerce de Élite',
-      desc: 'Tiendas ultra rápidas optimizadas para convertir cada clic en una transacción.'
+      desc: 'Tiendas optimizadas para convertir.'
     },
     { 
       src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop', 
-      alt: 'Scalable Software Ecosystems', 
-      tag: 'MASTER ARCHITECTURE',
+      tag: 'ARCHITECTURE',
       title: 'Software de Clase Mundial',
-      desc: 'Construimos la infraestructura tecnológica que soporta el crecimiento global.'
+      desc: 'Infraestructura que soporta tu éxito.'
     },
   ];
 
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % galleryImages.length);
-    }, 8000);
+    }, 6000);
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center pt-32 pb-24 overflow-hidden bg-carbon">
-      {/* Decorative Blobs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-brand-purple/10 blur-[140px] rounded-full pointer-events-none animate-pulse"></div>
-      <div className="absolute bottom-[5%] right-[-5%] w-[500px] h-[500px] bg-brand-cyan/10 blur-[120px] rounded-full pointer-events-none animate-float"></div>
+    <div className="relative min-h-[90vh] md:min-h-screen flex flex-col items-center justify-center pt-24 pb-12 overflow-hidden bg-carbon">
+      <div className="absolute top-[-10%] left-[-10%] w-[400px] h-[400px] bg-brand-purple/10 blur-[100px] rounded-full pointer-events-none"></div>
       
-      <div className="section-wrapper w-full grid grid-cols-1 lg:grid-cols-12 gap-16 xl:gap-24 items-center relative z-20">
+      <div className="section-wrapper w-full grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-20 items-center relative z-20">
         
         {/* Marketing Side */}
-        <div className="lg:col-span-6 xl:col-span-7 space-y-10 text-center lg:text-left">
-          <div className="inline-flex items-center gap-3 px-6 py-2.5 rounded-full glass-card border-brand-purple/30 text-brand-purple text-[10px] font-black uppercase tracking-[0.4em] shadow-2xl animate-in slide-in-from-left duration-700">
-            <Sparkles size={14} className="animate-pulse" /> #1 Digital Growth Architect 2025
+        <div className="lg:col-span-6 xl:col-span-7 space-y-6 md:space-y-10 text-center lg:text-left">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 md:px-6 md:py-2.5 rounded-full glass-card border-brand-purple/30 text-brand-purple text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] mx-auto lg:mx-0">
+            <Sparkles size={12} className="animate-pulse" /> #1 Growth Architect 2025
           </div>
 
-          <div className="space-y-6">
-            <h1 className="text-6xl sm:text-7xl xl:text-9xl font-display font-black tracking-tighter leading-[0.85] text-white uppercase animate-in fade-in slide-in-from-bottom duration-1000">
-              Ignite Your<br />
-              <span className="gradient-text-vibrant italic">Revenue</span>
-            </h1>
-          </div>
+          <h1 className="text-5xl sm:text-7xl xl:text-9xl font-display font-black tracking-tighter leading-[0.9] text-white uppercase animate-in fade-in slide-in-from-bottom duration-700">
+            Ignite Your<br />
+            <span className="gradient-text-vibrant italic">Revenue</span>
+          </h1>
 
-          <p className="text-slate-400 text-xl xl:text-2xl max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium animate-in fade-in slide-in-from-bottom duration-1000 delay-200">
-            No somos solo una agencia; somos tu <span className="text-white font-extrabold border-b-2 border-brand-cyan">partner de escala</span>. Convertimos tecnología compleja en rentabilidad líquida inmediata.
+          <p className="text-slate-400 text-lg md:text-2xl max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
+            Transformamos tecnología compleja en <span className="text-white font-extrabold border-b-2 border-brand-cyan">rentabilidad líquida</span> inmediata para tu negocio.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start pt-6 animate-in fade-in slide-in-from-bottom duration-1000 delay-300">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
             <button 
               onClick={() => document.getElementById('quotation')?.scrollIntoView({behavior: 'smooth'})}
-              className="group relative px-12 py-7 bg-white text-brand-dark font-display font-black rounded-[32px] hover:scale-105 active:scale-95 transition-all shadow-[0_30px_60px_-15px_rgba(255,255,255,0.2)] flex items-center justify-center gap-4 uppercase tracking-widest text-xs overflow-hidden"
+              className="px-8 py-5 md:px-12 md:py-7 bg-white text-brand-dark font-display font-black rounded-3xl hover:scale-105 active:scale-95 transition-all shadow-xl flex items-center justify-center gap-4 uppercase tracking-widest text-[10px] md:text-xs"
             >
-              <span className="relative z-10">Start Scaling Now</span>
-              <Rocket size={20} className="relative z-10 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              <div className="absolute inset-0 bg-gradient-to-r from-brand-purple to-brand-blue opacity-0 group-hover:opacity-10 transition-opacity"></div>
+              Start Now <Rocket size={18} />
             </button>
             
             <button 
               onClick={() => document.getElementById('services')?.scrollIntoView({behavior: 'smooth'})}
-              className="px-12 py-7 glass-card text-white font-display font-black rounded-[32px] border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all flex items-center justify-center gap-4 uppercase tracking-widest text-xs"
+              className="px-8 py-5 md:px-12 md:py-7 glass-card text-white font-display font-black rounded-3xl border border-white/10 transition-all flex items-center justify-center gap-4 uppercase tracking-widest text-[10px] md:text-xs"
             >
-              Our Solutions <ArrowRight size={20} />
+              Solutions <ArrowRight size={18} />
             </button>
           </div>
 
-          {/* Social Proof Mini Section */}
-          <div className="pt-12 flex flex-wrap justify-center lg:justify-start items-center gap-10 opacity-60 animate-in fade-in duration-1000 delay-500">
-             <div className="flex items-center gap-3">
-               <div className="flex -space-x-3">
-                 {[1,2,3].map(i => (
-                   <div key={i} className="w-10 h-10 rounded-full border-2 border-slate-950 bg-slate-800 flex items-center justify-center text-[10px] font-black">U{i}</div>
-                 ))}
-               </div>
-               <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">50+ Projects Launched</span>
-             </div>
-             <div className="h-1 w-1 rounded-full bg-slate-800"></div>
+          <div className="pt-8 flex flex-wrap justify-center lg:justify-start items-center gap-6 md:gap-10 opacity-60">
              <div className="flex items-center gap-2">
-               <Star size={14} className="text-amber-500 fill-amber-500" />
-               <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Global Trust</span>
+               <Star size={12} className="text-amber-500 fill-amber-500" />
+               <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-500">Global Trust</span>
+             </div>
+             <div className="flex items-center gap-2">
+               <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-500">50+ Solutions Delivered</span>
              </div>
           </div>
         </div>
 
-        {/* Dynamic Showcase Side */}
-        <div className="lg:col-span-6 xl:col-span-5 relative h-[600px] xl:h-[750px] w-full flex items-center justify-center perspective-1000">
-           <div className="relative w-full h-full p-6 animate-in zoom-in duration-1000">
+        {/* Dynamic Showcase Side - Optimized for Mobile */}
+        <div className="lg:col-span-6 xl:col-span-5 relative h-[350px] md:h-[500px] xl:h-[650px] w-full mt-8 md:mt-0">
+           <div className="relative w-full h-full">
               {galleryImages.map((img, i) => (
                 <div 
                   key={i} 
-                  className={`absolute inset-0 transition-all duration-1000 cubic-bezier(0.16, 1, 0.3, 1) transform rounded-[80px] overflow-hidden glass-card p-2 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.6)] ${
+                  className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] transform rounded-[40px] md:rounded-[60px] overflow-hidden glass-card ${
                     activeSlide === i 
-                    ? 'opacity-100 scale-100 translate-x-0 rotate-0 z-20 pointer-events-auto' 
-                    : 'opacity-0 scale-90 translate-x-20 -rotate-6 z-0 pointer-events-none'
+                    ? 'opacity-100 scale-100 translate-x-0 rotate-0 z-20' 
+                    : 'opacity-0 scale-95 translate-x-12 rotate-2 z-0'
                   }`}
                 >
-                  <img 
-                    src={img.src} 
-                    alt={img.alt} 
-                    className="w-full h-full object-cover rounded-[72px] brightness-[0.45] transition-all duration-1000 group-hover:brightness-100" 
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent p-16 flex flex-col justify-end text-left">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-cyan font-black text-[9px] tracking-[0.4em] mb-6 w-fit uppercase">{img.tag}</span>
-                    <h4 className="text-white font-display font-black text-4xl xl:text-6xl uppercase tracking-tighter leading-[0.9] mb-6">
-                      {img.title}
-                    </h4>
-                    <p className="text-slate-300 text-lg font-medium leading-relaxed mb-10 max-w-sm">
-                      {img.desc}
-                    </p>
-                    <div className="flex gap-4">
-                       <div className={`h-1.5 rounded-full transition-all duration-1000 ${activeSlide === i ? 'w-24 bg-brand-cyan' : 'w-4 bg-white/10'}`}></div>
-                       <div className={`h-1.5 rounded-full transition-all duration-1000 ${activeSlide === i ? 'w-8 bg-white/40' : 'w-4 bg-white/10'}`}></div>
-                    </div>
+                  <img src={img.src} className="w-full h-full object-cover brightness-[0.4]" alt={img.tag} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent p-8 md:p-12 flex flex-col justify-end">
+                    <span className="px-3 py-1 rounded-full bg-white/10 text-brand-cyan font-black text-[8px] tracking-[0.3em] mb-4 w-fit uppercase border border-white/10">{img.tag}</span>
+                    <h4 className="text-white font-display font-black text-3xl md:text-5xl uppercase tracking-tighter leading-none mb-3">{img.title}</h4>
+                    <p className="text-slate-300 text-sm md:text-lg font-medium leading-tight">{img.desc}</p>
                   </div>
                 </div>
               ))}
            </div>
            
-           {/* Slider Navigation Icons */}
-           <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-6 z-30">
+           <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 z-30">
               {galleryImages.map((_, i) => (
                 <button 
                   key={i} 
                   onClick={() => setActiveSlide(i)}
-                  className={`h-2.5 rounded-full transition-all duration-700 ${activeSlide === i ? 'w-20 bg-brand-cyan shadow-[0_0_15px_rgba(6,182,212,0.6)]' : 'w-4 bg-white/10 hover:bg-white/30'}`}
+                  className={`h-1.5 rounded-full transition-all duration-500 ${activeSlide === i ? 'w-10 bg-brand-cyan shadow-[0_0_10px_#06b6d4]' : 'w-2 bg-white/20'}`}
                 />
               ))}
            </div>
         </div>
       </div>
 
-      {/* Services Fast-Ribbon */}
-      <div className="mt-24 lg:mt-32 w-full max-w-[1600px] px-6 animate-in fade-in slide-in-from-bottom duration-1000 delay-700">
-         <div className="glass-card rounded-[48px] border-white/5 p-10 grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="flex flex-col items-center gap-4 text-center group cursor-default">
-               <div className="w-16 h-16 rounded-2xl bg-brand-purple/10 flex items-center justify-center text-brand-purple group-hover:scale-110 transition-transform"><Bot size={30} /></div>
-               <div>
-                  <h5 className="text-[10px] font-black uppercase tracking-widest text-white mb-1">AI Bots</h5>
-                  <p className="text-[9px] font-medium text-slate-500 uppercase tracking-widest">Automation</p>
-               </div>
-            </div>
-            <div className="flex flex-col items-center gap-4 text-center group cursor-default">
-               <div className="w-16 h-16 rounded-2xl bg-brand-blue/10 flex items-center justify-center text-brand-blue group-hover:scale-110 transition-transform"><ShoppingCart size={30} /></div>
-               <div>
-                  <h5 className="text-[10px] font-black uppercase tracking-widest text-white mb-1">E-commerce</h5>
-                  <p className="text-[9px] font-medium text-slate-500 uppercase tracking-widest">Growth</p>
-               </div>
-            </div>
-            <div className="flex flex-col items-center gap-4 text-center group cursor-default">
-               <div className="w-16 h-16 rounded-2xl bg-brand-emerald/10 flex items-center justify-center text-brand-emerald group-hover:scale-110 transition-transform"><TrendingUp size={30} /></div>
-               <div>
-                  <h5 className="text-[10px] font-black uppercase tracking-widest text-white mb-1">SEO Tech</h5>
-                  <p className="text-[9px] font-medium text-slate-500 uppercase tracking-widest">Ranking</p>
-               </div>
-            </div>
-            <div className="flex flex-col items-center gap-4 text-center group cursor-default">
-               <div className="w-16 h-16 rounded-2xl bg-brand-cyan/10 flex items-center justify-center text-brand-cyan group-hover:scale-110 transition-transform"><Code2 size={30} /></div>
-               <div>
-                  <h5 className="text-[10px] font-black uppercase tracking-widest text-white mb-1">Custom Apps</h5>
-                  <p className="text-[9px] font-medium text-slate-500 uppercase tracking-widest">Scalability</p>
-               </div>
-            </div>
+      {/* Fast Ribbon - Mobile Friendly Grid */}
+      <div className="mt-20 w-full px-5 lg:px-10">
+         <div className="glass-card rounded-[32px] p-6 md:p-10 grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+            {[
+              { icon: <Bot />, label: 'AI Bots', color: 'brand-purple' },
+              { icon: <ShoppingCart />, label: 'E-commerce', color: 'brand-blue' },
+              { icon: <TrendingUp />, label: 'SEO Tech', color: 'brand-emerald' },
+              { icon: <Code2 />, label: 'Custom Apps', color: 'brand-cyan' }
+            ].map((item, idx) => (
+              <div key={idx} className="flex flex-col items-center gap-3 text-center">
+                <div className={`w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-${item.color}/10 flex items-center justify-center text-${item.color}`}>
+                   {React.cloneElement(item.icon as React.ReactElement, { size: 24 })}
+                </div>
+                <h5 className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-white leading-none">{item.label}</h5>
+              </div>
+            ))}
          </div>
       </div>
     </div>

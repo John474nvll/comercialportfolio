@@ -14,6 +14,15 @@ export interface Project {
   category: string;
   image: string;
   description?: string;
+  stats?: { label: string; value: string }[];
+}
+
+export interface SystemLog {
+  id: string;
+  timestamp: string;
+  level: 'info' | 'warn' | 'error' | 'success';
+  message: string;
+  origin: string;
 }
 
 export interface Transaction {
@@ -22,9 +31,10 @@ export interface Transaction {
   clientEmail: string;
   amount: number;
   date: string;
-  status: 'completed' | 'pending' | 'failed';
+  status: 'completed' | 'pending' | 'failed' | 'processing';
   services: string[];
   method: string;
+  taxId?: string;
 }
 
 export interface User {
@@ -33,18 +43,18 @@ export interface User {
   email: string;
   role: 'client' | 'admin';
   avatar?: string;
+  lastLogin?: string;
 }
 
-// Added to fix error in components/Payments.tsx: Module '"../types"' has no exported member 'PaymentMethod'.
 export interface PaymentMethod {
   id: string;
   name: string;
   details: string;
   icon: string;
   link?: string;
+  type: 'fiat' | 'crypto' | 'local';
 }
 
-// Added to fix error in components/Design.tsx: Module '"../types"' has no exported member 'DesignService'.
 export interface DesignService {
   title: string;
   category: string;

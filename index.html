@@ -3,13 +3,14 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#020617">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3665/3665923.png">
   
-  <title>Johnatan | Digital Solution - Fullstack & Growth Architect</title>
+  <title>Johnatan Digital | Fullstack & Growth Architect</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
   <script>
@@ -21,13 +22,6 @@
             sans: ['Plus Jakarta Sans', 'sans-serif'],
             display: ['Outfit', 'sans-serif'],
             mono: ['Fira Code', 'monospace'],
-          },
-          borderRadius: {
-            '4xl': '2rem',
-            '5xl': '3rem',
-            '6xl': '4rem',
-            '7xl': '5rem',
-            '8xl': '6rem',
           },
           colors: {
             brand: {
@@ -44,8 +38,8 @@
           animation: {
             'shimmer': 'shimmer 3s infinite linear',
             'float': 'float 6s ease-in-out infinite',
-            'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
-            'spin-slow': 'spin 8s linear infinite',
+            'spin-slow': 'spin 12s linear infinite',
+            'pulse-soft': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
           },
           keyframes: {
             shimmer: {
@@ -53,12 +47,8 @@
               '100%': { backgroundPosition: '200% 0' },
             },
             float: {
-              '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-20px)' },
-            },
-            'pulse-glow': {
-              '0%, 100%': { opacity: '0.4' },
-              '50%': { opacity: '0.8' }
+              '0%, 100%': { transform: 'translateY(0) scale(1)' },
+              '50%': { transform: 'translateY(-20px) scale(1.02)' },
             }
           }
         }
@@ -67,33 +57,31 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Outfit:wght@400;700;900&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --safe-area-inset-bottom: env(safe-area-inset-bottom);
+    }
+    * { -webkit-tap-highlight-color: transparent; }
     body {
       scroll-behavior: smooth;
       background-color: #020617;
       color: #f8fafc;
       overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
     }
     
     .bg-carbon {
       background-color: #020617;
-      background-image: 
-        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-
-    .carbon-mesh {
-      background: linear-gradient(90deg, #020617 21px, transparent 1%) center, linear-gradient(#020617 21px, transparent 1%) center, #333;
-      background-size: 22px 22px;
-      opacity: 0.1;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
     .glass-card {
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(40px);
       -webkit-backdrop-filter: blur(40px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     }
 
     .gradient-text-vibrant {
@@ -112,14 +100,17 @@
     .section-wrapper {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 1.5rem;
     }
 
-    .animate-shimmer {
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
-      background-size: 200% 100%;
-      animation: shimmer 3s infinite linear;
-    }
+    /* Scrollbar minimal */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Fix for iOS bottom bar */
+    .pb-safe { padding-bottom: calc(2rem + var(--safe-area-inset-bottom)); }
   </style>
   <script type="importmap">
   {
@@ -135,7 +126,6 @@
   </script>
 </head>
 <body class="bg-carbon relative">
-  <div class="fixed inset-0 carbon-mesh pointer-events-none z-[-1]"></div>
   <div id="root"></div>
 </body>
 </html>

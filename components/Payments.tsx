@@ -1,12 +1,17 @@
 
 import React, { useState, useEffect } from 'react';
 import { PaymentMethod } from '../types';
+import { 
+  CreditCard, ShieldCheck, Zap, Globe, 
+  Copy, CheckCircle, ExternalLink, RefreshCw,
+  Wallet, Bitcoin, Landmark, Smartphone
+} from 'lucide-react';
 
 export const Payments: React.FC = () => {
   const [copied, setCopied] = useState<string | null>(null);
+  const [activeStep, setActiveStep] = useState(0);
 
   const copyToClipboard = (text: string, id: string) => {
-    const cleanText = text.replace(/[^0-9]/g, '').slice(-10); // Extract core number if needed or use full text
     navigator.clipboard.writeText(text);
     setCopied(id);
     setTimeout(() => setCopied(null), 2000);
@@ -18,13 +23,15 @@ export const Payments: React.FC = () => {
       name: 'PayPal Global',
       details: '🔗 paypal.me/johnatandeveloper',
       icon: '💎',
+      type: 'fiat',
       link: 'https://paypal.me/johnatandeveloper'
     },
     {
       id: 'wompi',
-      name: 'Wompi (Tarjetas)',
-      details: 'Paga con Visa/Mastercard',
+      name: 'Wompi Checkout',
+      details: 'Tarjetas de Crédito / PSE',
       icon: '⚡',
+      type: 'local',
       link: 'https://checkout.wompi.pa/l/test_VPOS_yJ8ob0'
     },
     {
@@ -32,134 +39,192 @@ export const Payments: React.FC = () => {
       name: 'Binance Pay',
       details: '🆔 ID: 721869741',
       icon: '🪙',
+      type: 'crypto'
+    },
+    {
+      id: 'nequi',
+      name: 'Nequi / Bancolombia',
+      details: '📱 0091100278',
+      icon: '💳',
+      type: 'local'
     },
     {
       id: 'nubank',
-      name: 'Nubank',
+      name: 'NuBank (Brasil/COL)',
       details: '🏦 Ahorros: 50822348',
-      icon: '💳',
+      icon: '💜',
+      type: 'fiat'
     },
     {
       id: 'western',
       name: 'Western Union',
-      details: '👤 Johnatan Vallejo Marulanda',
+      details: '👤 Johnatan Vallejo M.',
       icon: '🌍',
+      type: 'fiat'
     }
   ];
 
-  // Initialize PayPal Buttons if SDK is available
+  const processingSteps = [
+    { label: 'Secure Link', icon: <RefreshCw size={14} /> },
+    { label: 'Asset Verification', icon: <ShieldCheck size={14} /> },
+    { label: 'Service Deployment', icon: <Zap size={14} /> }
+  ];
+
   useEffect(() => {
-    const checkPayPal = setInterval(() => {
-      // @ts-ignore
-      if (window.paypal && document.getElementById('paypal-button-container')) {
-        clearInterval(checkPayPal);
-        // @ts-ignore
-        window.paypal.Buttons({
-          style: {
-            layout: 'horizontal',
-            color: 'gold',
-            shape: 'pill',
-            label: 'pay',
-          },
-          createOrder: (data: any, actions: any) => {
-            return actions.order.create({
-              purchase_units: [{ amount: { value: '50.00' } }]
-            });
-          }
-        }).render('#paypal-button-container');
-      }
-    }, 500);
-    return () => clearInterval(checkPayPal);
+    const interval = setInterval(() => {
+      setActiveStep(prev => (prev + 1) % processingSteps.length);
+    }, 3000);
+    return () => clearInterval(interval);
   }, []);
 
   return (
-    <div className="py-32 px-6 relative overflow-hidden bg-slate-950/20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
-        {/* Payment Options Grid */}
-        <div className="lg:col-span-7 space-y-12">
-          <div className="space-y-4">
-            <h2 className="text-sm font-black text-cyan-500 uppercase tracking-[0.6em] mb-4">Secured Checkout</h2>
-            <h3 className="text-6xl md:text-8xl font-display font-black text-white tracking-tighter leading-none uppercase">Gateway de <br /><span className="gradient-text italic">Pago</span></h3>
-            <p className="text-slate-400 text-xl font-medium max-w-lg">Transacciones protegidas con estándares internacionales. Paga con moneda local o activos digitales.</p>
-          </div>
+    <div id="payments" className="py-40 px-6 relative overflow-hidden bg-carbon">
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-cyan/5 blur-[150px] rounded-full pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-purple/5 blur-[120px] rounded-full pointer-events-none"></div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {methods.map((m) => (
-              <div key={m.id} className="group p-8 glass rounded-[32px] border border-white/5 hover:border-cyan-500/30 transition-all relative overflow-hidden">
-                <div className="absolute top-[-20%] right-[-10%] text-6xl opacity-5 grayscale group-hover:grayscale-0 transition-all">{m.icon}</div>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-2xl shadow-inner">{m.icon}</div>
-                  <h4 className="text-xl font-display font-black text-white leading-none">{m.name}</h4>
+      <div className="section-wrapper">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-24 items-start">
+          
+          {/* Left Column - Sales Info & Logic */}
+          <div className="xl:col-span-7 space-y-16">
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full glass-card border-brand-cyan/20 text-brand-cyan text-[10px] font-black uppercase tracking-[0.4em] shadow-xl">
+                <ShieldCheck size={16} /> Secured Payment Gateway v3.1
+              </div>
+              <h2 className="text-6xl md:text-9xl font-display font-black text-white tracking-tighter uppercase leading-[0.85]">
+                Fast Assets<br />
+                <span className="gradient-text-vibrant italic">Transfer</span>
+              </h2>
+              <p className="text-slate-400 text-xl font-medium max-w-2xl leading-relaxed">
+                Nuestra infraestructura financiera admite pagos en FIAT, Crypto y transferencias locales directas. Transacciones protegidas de punto a punto.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {methods.map((m) => (
+                <div key={m.id} className="group p-10 glass-card rounded-[48px] border-white/5 hover:border-brand-cyan/30 transition-all duration-500 relative overflow-hidden flex flex-col justify-between h-72">
+                  <div className="absolute -top-10 -right-10 text-9xl opacity-[0.03] grayscale group-hover:grayscale-0 group-hover:opacity-[0.08] transition-all transform rotate-12 group-hover:rotate-0 group-hover:scale-110">
+                    {m.icon}
+                  </div>
+                  
+                  <div className="space-y-4 relative z-10">
+                    <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-3xl shadow-inner border border-white/10 group-hover:scale-110 group-hover:bg-white/10 transition-all">
+                      {m.icon}
+                    </div>
+                    <div>
+                      <h4 className="text-2xl font-display font-black text-white leading-none uppercase tracking-tight">{m.name}</h4>
+                      <p className="text-[10px] font-black uppercase text-slate-500 tracking-widest mt-2">{m.type} protocol</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 relative z-10">
+                    <p className="text-sm text-slate-400 font-mono font-bold truncate pr-10">{m.details}</p>
+                    {m.link ? (
+                      <a href={m.link} target="_blank" className="w-full py-5 bg-white text-slate-950 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:scale-105 transition-all">
+                        Open Portal <ExternalLink size={14} />
+                      </a>
+                    ) : (
+                      <button 
+                        onClick={() => copyToClipboard(m.details, m.id)}
+                        className={`w-full py-5 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-2 transition-all border ${copied === m.id ? 'bg-brand-emerald border-brand-emerald text-white' : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'}`}
+                      >
+                        {copied === m.id ? (
+                          <>Copied <CheckCircle size={14} /></>
+                        ) : (
+                          <>Copy Details <Copy size={14} /></>
+                        )}
+                      </button>
+                    )}
+                  </div>
                 </div>
-                <p className="text-sm text-slate-400 font-medium mb-6">{m.details}</p>
+              ))}
+            </div>
+
+            {/* Payment Monitor Simulation */}
+            <div className="glass-card rounded-[48px] p-10 border-white/10 bg-slate-950/20">
+               <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+                  <div className="flex-1 space-y-4">
+                    <h5 className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-500">Live Transaction Pipeline</h5>
+                    <div className="flex gap-4">
+                       {processingSteps.map((step, idx) => (
+                         <div key={idx} className={`flex-1 flex flex-col items-center gap-3 transition-all duration-700 ${activeStep === idx ? 'opacity-100 translate-y-0' : 'opacity-20 translate-y-2 scale-90'}`}>
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${activeStep === idx ? 'bg-brand-cyan text-slate-950 shadow-[0_0_20px_rgba(6,182,212,0.5)]' : 'bg-white/10 text-white'}`}>
+                               {step.icon}
+                            </div>
+                            <span className="text-[8px] font-black uppercase tracking-widest text-center">{step.label}</span>
+                         </div>
+                       ))}
+                    </div>
+                  </div>
+                  <div className="h-20 w-[1px] bg-white/10 hidden md:block"></div>
+                  <div className="flex flex-col items-center md:items-end">
+                     <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-2">Network Status</p>
+                     <div className="flex items-center gap-2 px-4 py-2 bg-brand-emerald/10 border border-brand-emerald/20 rounded-full text-brand-emerald font-black text-[9px] uppercase tracking-widest">
+                        <div className="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-pulse"></div>
+                        Gateway Optimized
+                     </div>
+                  </div>
+               </div>
+            </div>
+          </div>
+
+          {/* Right Column - Nequi Special Card */}
+          <div className="xl:col-span-5 flex justify-center sticky top-40">
+            <div className="relative w-full max-w-[450px] group">
+              {/* Floating Background Effects */}
+              <div className="absolute -inset-10 bg-brand-purple/10 blur-[120px] rounded-full group-hover:bg-brand-purple/20 transition-all duration-1000 animate-pulse-soft"></div>
+              
+              <div className="nequi-card rounded-[64px] p-12 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.8)] relative overflow-hidden border border-white/10 transform transition-all duration-1000 group-hover:rotate-y-12 group-hover:-translate-y-4">
                 
-                {m.link ? (
-                  <a href={m.link} target="_blank" className="w-full py-4 bg-white/5 hover:bg-white/10 rounded-2xl text-xs font-black uppercase tracking-widest text-center block transition-all">Pagar Ahora</a>
-                ) : (
+                {/* Glossy Overlay */}
+                <div className="absolute top-0 left-[-100%] w-[200%] h-full bg-gradient-to-r from-transparent via-white/[0.05] to-transparent skew-x-[-25deg] pointer-events-none group-hover:left-[100%] transition-all duration-[1500ms]"></div>
+
+                <div className="flex items-center justify-between mb-16 mt-4">
+                   <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-cyan-400 rounded-xl flex items-center justify-center font-display font-black text-slate-950 text-xl">B</div>
+                      <span className="text-3xl font-display font-black text-white italic tracking-tighter">Bre-B</span>
+                   </div>
+                   <div className="flex items-center gap-2">
+                      <span className="text-4xl font-display font-black text-white italic tracking-tighter">N</span>
+                      <div className="w-3 h-3 bg-brand-pink rounded-sm mb-6 animate-bounce shadow-[0_0_15px_#ec4899]"></div>
+                   </div>
+                </div>
+
+                <div className="relative mb-16 flex justify-center">
+                   <div className="absolute -inset-6 bg-brand-blue/20 rounded-3xl transform -rotate-12 group-hover:rotate-12 transition-transform duration-1000"></div>
+                   <div className="relative bg-white p-8 rounded-3xl shadow-3xl transform transition-transform group-hover:scale-110">
+                      <svg className="w-48 h-48" viewBox="0 0 100 100">
+                         <rect width="100" height="100" fill="white" />
+                         <rect x="10" y="10" width="25" height="25" fill="#1a0026" />
+                         <rect x="65" y="10" width="25" height="25" fill="#1a0026" />
+                         <rect x="10" y="65" width="25" height="25" fill="#1a0026" />
+                         <rect x="40" y="40" width="20" height="20" fill="#1a0026" />
+                         <rect x="70" y="70" width="20" height="20" fill="#1a0026" />
+                         {/* Faux QR dots */}
+                         <rect x="45" y="15" width="10" height="10" fill="#1a0026" />
+                         <rect x="15" y="45" width="10" height="10" fill="#1a0026" />
+                      </svg>
+                   </div>
+                </div>
+
+                <div className="text-center space-y-4 mb-12">
+                   <h4 className="text-white text-3xl font-display font-black tracking-tighter uppercase leading-none">Universal <br /> Business Tech</h4>
+                   <p className="text-[11px] text-slate-500 font-black uppercase tracking-[0.4em]">Johnatan Vallejo Architect</p>
+                </div>
+
+                <div className="relative group/num">
                   <button 
-                    onClick={() => copyToClipboard(m.details, m.id!)}
-                    className="w-full py-4 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/20 rounded-2xl text-[10px] font-black uppercase tracking-widest text-center transition-all text-cyan-400"
+                    onClick={() => copyToClipboard('0091100278', 'nequi-main')}
+                    className="w-full bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-[32px] p-8 flex items-center justify-between active:scale-95 transition-all hover:border-brand-purple/40 shadow-2xl"
                   >
-                    {copied === m.id ? '¡Copiado! ✅' : 'Copiar Datos'}
+                    <Smartphone size={24} className="text-brand-purple group-hover/num:scale-110 transition-transform" />
+                    <span className="text-white font-display text-3xl font-black tracking-[0.3em]">{copied === 'nequi-main' ? 'COPIADO' : '0091100278'}</span>
+                    <Copy size={24} className="text-slate-600 group-hover/num:text-white transition-colors" />
                   </button>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* PayPal SDK Placeholder */}
-          <div className="p-8 glass rounded-[40px] border border-white/5">
-             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-6 text-center">Checkout Express con PayPal</p>
-             <div id="paypal-button-container" className="w-full max-w-sm mx-auto"></div>
-          </div>
-        </div>
-
-        {/* Nequi Visual Card */}
-        <div className="lg:col-span-5 flex justify-center perspective-1000">
-          <div className="relative w-full max-w-[420px] animate-float-slow group">
-            <div className="absolute -inset-10 bg-purple-600/30 blur-[100px] rounded-full group-hover:bg-cyan-500/20 transition-all duration-1000"></div>
-            
-            <div className="nequi-card rounded-[50px] p-10 shadow-2xl relative overflow-hidden border border-white/10 transform group-hover:rotate-y-12 transition-transform duration-700">
-              <div className="flex items-center justify-center gap-8 mb-12 mt-6">
-                 <span className="text-4xl font-display font-black text-cyan-400 tracking-tighter">Bre-B</span>
-                 <div className="h-10 w-[1px] bg-white/20"></div>
-                 <div className="flex items-center gap-1">
-                    <span className="text-3xl font-display font-black text-white italic tracking-tighter">N</span>
-                    <div className="w-2.5 h-2.5 bg-pink-500 rounded-sm mb-6 animate-pulse"></div>
-                 </div>
-              </div>
-
-              <div className="relative mb-12 flex justify-center">
-                 <div className="absolute -inset-4 bg-blue-500 rounded-3xl transform -rotate-6 opacity-30 group-hover:rotate-6 transition-transform duration-1000"></div>
-                 <div className="relative bg-white p-6 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] transform transition-transform group-hover:scale-105">
-                    <svg className="w-48 h-48" viewBox="0 0 100 100">
-                       <rect width="100" height="100" fill="white" />
-                       <path d="M0 0h30v30H0zm40 0h30v30H40zm0 40h30v30H40zM0 40h30v30H0zM20 20h10v10H20zM60 20h10v10H60zM20 60h10v10H20z" fill="#1a0026" />
-                       <rect x="70" y="70" width="30" height="30" fill="#1a0026" />
-                       <path d="M5 5h20v20H5V5zm45 0h20v20H45V5zm0 45h20v20H45v-20zM5 45h20v20H5v-20z" fill="white" />
-                       <path d="M7 7h16v16H7V7zm47 0h16v16H47V7zm0 47h16v16H47v-16zM7 47h16v16H7v-16z" fill="#1a0026" />
-                    </svg>
-                 </div>
-              </div>
-
-              <div className="text-center space-y-3 mb-10">
-                 <h4 className="text-white text-2xl font-display font-black tracking-tight">Universal Bussines Tech</h4>
-                 <p className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[10px]">Johnatan Vallejo Architect</p>
-              </div>
-
-              <button 
-                onClick={() => copyToClipboard('0091100278', 'nequi-main')}
-                className="w-full bg-white/5 border border-white/10 rounded-3xl p-6 flex items-center justify-between group/key active:scale-95 transition-all"
-              >
-                 <svg className="w-6 h-6 text-purple-400 group-hover/key:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
-                 </svg>
-                 <span className="text-white font-display text-2xl font-black tracking-[0.2em]">{copied === 'nequi-main' ? 'COPIADO' : '0091100278'}</span>
-                 <div className="w-6 h-6 opacity-0 group-hover/key:opacity-100 transition-opacity">📋</div>
-              </button>
-
-              <div className="text-center mt-6">
-                 <span className="text-[10px] text-slate-500 font-black uppercase tracking-[0.5em]">Llave Nequi Negocios</span>
+                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-40 group-hover/num:opacity-100 transition-opacity">
+                     <span className="text-[9px] font-black text-slate-500 uppercase tracking-[0.6em]">Digital Payment ID</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
