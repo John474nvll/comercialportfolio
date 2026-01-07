@@ -3,13 +3,20 @@ import React, { useState, useEffect } from 'react';
 import { 
   Rocket, ArrowRight, Zap, ChevronRight, ChevronLeft, 
   ShieldCheck, Star, Users, TrendingUp, Sparkles,
-  Bot, ShoppingCart, Code2
+  Bot, ShoppingCart, Code2, Search
 } from 'lucide-react';
 
 export const Hero: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState(0);
 
   const galleryImages = [
+    { 
+      src: 'https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=2062', 
+      alt: 'SEO Core Mastery', 
+      tag: 'SEO CORE',
+      title: 'Domina los Buscadores',
+      desc: 'No solo es tráfico, es autoridad. Escalamos tu ranking en Google con ingeniería SEO de precisión.'
+    },
     { 
       src: 'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070&auto=format&fit=crop', 
       alt: 'AI-Powered Sales Machines', 

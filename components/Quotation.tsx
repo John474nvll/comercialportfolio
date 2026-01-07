@@ -27,13 +27,13 @@ export const Quotation: React.FC = () => {
 
   const services: QuotationService[] = [
     { 
-      id: 'marketing', 
-      label: 'Growth & SEO', 
+      id: 'seo_core', 
+      label: 'SEO Core & Ranking', 
       price: 300, 
-      description: 'Estrategias de pauta y posicionamiento orgánico avanzado.',
-      icon: <BarChart4 size={32} />, 
+      description: 'Ingeniería SEO avanzada para dominar los primeros puestos de Google y Bing.',
+      icon: <Search size={32} />, 
       accent: 'pink',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015'
+      image: 'https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=2062'
     },
     { 
       id: 'cms', 

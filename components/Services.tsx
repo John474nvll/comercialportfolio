@@ -5,13 +5,24 @@ import { Layout, ShoppingBag, Smartphone, Database, Zap, Cpu, ArrowUpRight, Sear
 export const Services: React.FC = () => {
   const services = [
     {
+      id: 'seo',
+      title: 'SEO Core Tech',
+      description: 'Optimización extrema de carga y estructura semántica para posicionarte en el Top 1 de Google.',
+      icon: <Search size={40} />,
+      accent: 'text-brand-cyan',
+      bg: 'hover:bg-brand-cyan/5',
+      border: 'hover:border-brand-cyan/30',
+      image: 'https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=2062'
+    },
+    {
       id: 'marketing',
       title: 'Growth Marketing',
       description: 'Estrategias de pauta y SEO de alto impacto para dominar los buscadores y redes sociales.',
       icon: <BarChart4 size={40} />,
       accent: 'text-brand-pink',
       bg: 'hover:bg-brand-pink/5',
-      border: 'hover:border-brand-pink/30'
+      border: 'hover:border-brand-pink/30',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015'
     },
     {
       id: 'cms',
@@ -20,7 +31,8 @@ export const Services: React.FC = () => {
       icon: <Globe2 size={40} />,
       accent: 'text-brand-blue',
       bg: 'hover:bg-brand-blue/5',
-      border: 'hover:border-brand-blue/30'
+      border: 'hover:border-brand-blue/30',
+      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072'
     },
     {
       id: 'bots',
@@ -29,16 +41,8 @@ export const Services: React.FC = () => {
       icon: <MessageSquareCode size={40} />,
       accent: 'text-brand-emerald',
       bg: 'hover:bg-brand-emerald/5',
-      border: 'hover:border-brand-emerald/30'
-    },
-    {
-      id: 'seo',
-      title: 'Technical SEO',
-      description: 'Optimización extrema de carga y estructura para posicionarte en el Top 1 de Google.',
-      icon: <Search size={40} />,
-      accent: 'text-brand-cyan',
-      bg: 'hover:bg-brand-cyan/5',
-      border: 'hover:border-brand-cyan/30'
+      border: 'hover:border-brand-emerald/30',
+      image: 'https://images.unsplash.com/photo-1531746790731-6c087fecd05a?q=80&w=2010'
     },
     {
       id: 'ecomm',
@@ -47,7 +51,8 @@ export const Services: React.FC = () => {
       icon: <ShoppingBag size={40} />,
       accent: 'text-brand-purple',
       bg: 'hover:bg-brand-purple/5',
-      border: 'hover:border-brand-purple/30'
+      border: 'hover:border-brand-purple/30',
+      image: 'https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=2089'
     },
     {
       id: 'fullstack',
@@ -56,7 +61,8 @@ export const Services: React.FC = () => {
       icon: <Database size={40} />,
       accent: 'text-brand-cyan',
       bg: 'hover:bg-brand-cyan/5',
-      border: 'hover:border-brand-cyan/30'
+      border: 'hover:border-brand-cyan/30',
+      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc51?q=80&w=2013'
     }
   ];
 
@@ -80,19 +86,27 @@ export const Services: React.FC = () => {
           {services.map((s) => (
             <div 
               key={s.id} 
-              className={`group glass-card p-14 rounded-[72px] flex flex-col items-start ${s.bg} ${s.border} transition-all duration-500`}
+              className={`group relative glass-card p-14 rounded-[72px] flex flex-col items-start ${s.bg} ${s.border} transition-all duration-500 overflow-hidden h-[500px]`}
             >
-              <div className={`mb-10 p-6 rounded-3xl bg-white/5 ${s.accent} group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-xl`}>
-                {s.icon}
+              {/* Background Image for Card */}
+              <div className="absolute inset-0 z-0">
+                <img src={s.image} className="w-full h-full object-cover opacity-20 group-hover:opacity-40 group-hover:scale-110 transition-all duration-1000 grayscale group-hover:grayscale-0" alt={s.title} />
+                <div className="absolute inset-0 bg-slate-950/60 group-hover:bg-slate-950/40 transition-colors"></div>
               </div>
-              <h4 className="text-4xl font-display font-black text-white mb-6 uppercase tracking-tighter leading-tight">{s.title}</h4>
-              <p className="text-slate-400 text-lg leading-relaxed font-medium mb-12 flex-1">{s.description}</p>
-              
-              <div className="w-full flex items-center justify-between pt-8 border-t border-white/5">
-                <span className={`text-[10px] font-black uppercase tracking-[0.3em] ${s.accent}`}>Ready for Scale</span>
-                <button className="w-14 h-14 rounded-2xl glass-card flex items-center justify-center text-white group-hover:bg-white group-hover:text-brand-dark transition-all">
-                   <ArrowUpRight size={24} />
-                </button>
+
+              <div className="relative z-10 w-full h-full flex flex-col">
+                <div className={`mb-10 p-6 rounded-3xl bg-white/5 ${s.accent} group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-xl w-fit`}>
+                  {s.icon}
+                </div>
+                <h4 className="text-4xl font-display font-black text-white mb-6 uppercase tracking-tighter leading-tight">{s.title}</h4>
+                <p className="text-slate-400 text-lg leading-relaxed font-medium mb-12 flex-1 group-hover:text-white transition-colors">{s.description}</p>
+                
+                <div className="w-full flex items-center justify-between pt-8 border-t border-white/5">
+                  <span className={`text-[10px] font-black uppercase tracking-[0.3em] ${s.accent}`}>Ready for Scale</span>
+                  <button className="w-14 h-14 rounded-2xl glass-card flex items-center justify-center text-white group-hover:bg-white group-hover:text-brand-dark transition-all">
+                     <ArrowUpRight size={24} />
+                  </button>
+                </div>
               </div>
             </div>
           ))}
