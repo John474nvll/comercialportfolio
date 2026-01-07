@@ -41,22 +41,20 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, toggleTheme, isLo
     <nav className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${scrolled ? 'p-4' : 'p-8'}`}>
       <div className={`max-w-7xl mx-auto rounded-[32px] px-8 py-5 flex items-center justify-between transition-all duration-500 ${scrolled ? 'glass-morphism border-brand-cyan/20 shadow-2xl' : 'bg-transparent'}`}>
         
-        {/* Logo HD */}
         <div className="flex items-center gap-5 cursor-pointer group" onClick={onHomeClick}>
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-blue via-brand-vivid to-brand-cyan p-[2px] shadow-[0_0_30px_rgba(0,223,216,0.2)] group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
             <div className="w-full h-full rounded-[14px] bg-brand-dark flex items-center justify-center font-display font-black text-white text-lg">
-              JV
+              UB
             </div>
           </div>
           <div className="flex flex-col">
             <span className="font-display font-black text-xl tracking-tighter uppercase leading-none text-white group-hover:text-brand-cyan transition-colors">
-              Johnatan <span className="text-multicolor italic">Digital</span>
+              Universal <span className="text-brand-cyan italic">Tech</span>
             </span>
-            <span className="text-[8px] font-black uppercase tracking-[0.5em] text-slate-500 mt-1">Fullstack Architect</span>
+            <span className="text-[8px] font-black uppercase tracking-[0.5em] text-slate-500 mt-1">Business Solutions</span>
           </div>
         </div>
 
-        {/* Desktop Nav */}
         <div className="hidden lg:flex items-center gap-2">
           {navItems.map((item) => (
             <button
@@ -76,14 +74,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, toggleTheme, isLo
           ))}
         </div>
 
-        {/* Right Actions */}
         <div className="flex items-center gap-4">
           <button 
             onClick={onPortalClick}
             className="hidden md:flex px-8 py-3.5 rounded-xl bg-white text-brand-dark text-[9px] font-black uppercase tracking-[0.3em] hover:bg-brand-cyan hover:text-white hover:scale-105 active:scale-95 transition-all items-center gap-3 shadow-xl"
           >
             <Shield size={14} className={isLoggedIn ? 'text-brand-emerald' : 'text-slate-950'} />
-            {isLoggedIn ? 'Dashboard' : 'Nexus Entry'}
+            {isLoggedIn ? 'Admin Hub' : 'Universal Portal'}
           </button>
 
           <button 
@@ -94,7 +91,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, toggleTheme, isLo
           </button>
         </div>
 
-        {/* Mobile Menu */}
         <div className={`fixed inset-0 top-[100px] mx-4 h-[calc(100vh-140px)] lg:hidden glass-morphism rounded-[48px] z-[90] transition-all duration-700 ${isMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0 pointer-events-none'}`}>
           <div className="p-12 flex flex-col items-center justify-center h-full gap-10">
             {navItems.map((item) => (
@@ -111,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, toggleTheme, isLo
               onClick={onPortalClick}
               className="w-full py-8 bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-display font-black text-xl rounded-3xl uppercase tracking-widest"
             >
-              {isLoggedIn ? 'Master Panel' : 'Secure Entry'}
+              {isLoggedIn ? 'Master Hub' : 'Admin Login'}
             </button>
           </div>
         </div>

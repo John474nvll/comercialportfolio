@@ -41,7 +41,6 @@ export interface Service {
   image: string;
 }
 
-// Added DesignService interface to fix import error in Design.tsx
 export interface DesignService {
   title: string;
   category: string;
@@ -66,6 +65,21 @@ export interface PaymentConfig {
   nubankAccount: string;
 }
 
+export interface SEOData {
+  title: string;
+  description: string;
+  keywords: string;
+  ogImage: string;
+}
+
+export interface SocialPost {
+  id: string;
+  platform: 'Instagram' | 'LinkedIn' | 'X';
+  content: string;
+  status: 'Draft' | 'Published';
+  date: string;
+}
+
 export interface User {
   id: string;
   name: string;
@@ -85,25 +99,6 @@ export interface Order {
   objective: string;
   date: string;
   status: 'Lead' | 'Cotizado' | 'Facturado' | 'Finalizado';
-}
-
-export interface Transaction {
-  id: string;
-  clientName: string;
-  clientEmail: string;
-  amount: number;
-  date: string;
-  status: 'completed' | 'processing' | 'failed';
-  services: string[];
-  method: string;
-}
-
-export interface SystemLog {
-  id: string;
-  timestamp: string;
-  level: 'success' | 'info' | 'error' | 'warning';
-  message: string;
-  origin: string;
 }
 
 export type AppView = 'landing' | 'dashboard' | 'module';

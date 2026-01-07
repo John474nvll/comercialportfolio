@@ -5,18 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#020617">
-  <meta name="description" content="Johnatan Vallejo Marulanda - Desarrollador Full Stack y Líder IT experto en IA, Machine Learning, React, Node.js y Arquitecturas Cloud. Soluciones digitales de alto impacto en Colombia.">
-  <meta name="keywords" content="Johnatan Vallejo, Fullstack Developer, Lider IT, AI Developer, Machine Learning, React, Node.js, SEO tecnico, Desarrollo Web Colombia">
-  <meta name="author" content="Johnatan Vallejo Marulanda">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nexus Sales AI">
   
-  <meta property="og:title" content="Johnatan Digital | Fullstack Architect & IT Leader">
-  <meta property="og:description" content="Construyendo el futuro de la tecnología con arquitecturas escalables y soluciones de IA.">
-  <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/3665/3665923.png">
-  
-  <link rel="manifest" href="/manifest.json">
-  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3665/3665923.png">
-  
-  <title>Johnatan Vallejo | Master Fullstack & IT Leader</title>
+  <title>Johnatan Vallejo | Nexus Master Architect</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -31,12 +24,14 @@
           },
           colors: {
             brand: {
-              vivid: '#FF0080',
-              electric: '#7928CA',
-              cyan: '#00DFD8',
+              vivid: '#FF0080', // Magenta
+              electric: '#7928CA', // Uva
+              cyan: '#00DFD8', // Cian
               blue: '#007CF0',
-              gold: '#FFFB7D',
-              emerald: '#00FF94',
+              gold: '#FFFB7D', // Piña
+              emerald: '#00FF94', // Kiwi
+              lime: '#A4FF00', // Limón
+              wine: '#720026', // Vino Tinto
               dark: '#020617',
               carbon: '#0a0a0a'
             }
@@ -44,8 +39,11 @@
           animation: {
             'gradient-xy': 'gradient-xy 15s ease infinite',
             'pulse-glow': 'pulse-glow 6s ease-in-out infinite',
-            'scanline': 'scanline 8s linear infinite',
             'float': 'float 6s ease-in-out infinite',
+            'spin-slow': 'spin 8s linear infinite',
+            'border-flow': 'border-flow 4s linear infinite',
+            'slide-up': 'slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'slide-in-right': 'slide-in-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
           },
           keyframes: {
             'gradient-xy': {
@@ -56,13 +54,21 @@
               '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
               '50%': { opacity: '0.7', transform: 'scale(1.1)' },
             },
-            'scanline': {
-              '0%': { transform: 'translateY(-100%)' },
-              '100%': { transform: 'translateY(100%)' },
+            'border-flow': {
+              '0%': { 'background-position': '0% 50%' },
+              '100%': { 'background-position': '200% 50%' },
             },
-            float: {
+            'float': {
               '0%, 100%': { transform: 'translateY(0)' },
               '50%': { transform: 'translateY(-20px)' },
+            },
+            'slide-up': {
+              '0%': { transform: 'translateY(40px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            'slide-in-right': {
+              '0%': { transform: 'translateX(40px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
             }
           }
         }
@@ -71,88 +77,78 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Outfit:wght@400;700;900&family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root { --safe-area-inset-bottom: env(safe-area-inset-bottom); }
-    body { 
-      background: #020617; 
-      color: #f8fafc; 
-      overflow-x: hidden; 
-      -webkit-font-smoothing: antialiased; 
-    }
+    body { background: #020617; color: #f8fafc; overflow-x: hidden; scroll-behavior: smooth; }
     
-    .hd-bg { 
-      position: fixed; 
-      inset: 0; 
-      z-index: -1; 
-      background-color: #020617;
+    /* Reveal on Scroll Effects */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.3);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
       overflow: hidden;
     }
-    
-    .hd-mesh { 
-      position: absolute; 
-      inset: -50%; 
-      background-image: 
-        radial-gradient(at 20% 30%, hsla(253,16%,7%,1) 0, transparent 50%), 
-        radial-gradient(at 80% 20%, hsla(339,49%,30%,1) 0, transparent 40%), 
-        radial-gradient(at 40% 80%, hsla(180,100%,10%,1) 0, transparent 50%), 
-        radial-gradient(at 10% 90%, hsla(280,100%,15%,1) 0, transparent 40%),
-        radial-gradient(at 90% 90%, hsla(220,100%,10%,1) 0, transparent 50%);
-      filter: blur(100px); 
-      opacity: 0.8; 
-      animation: gradient-xy 20s ease-in-out infinite;
+
+    /* Fruit Neon Borders */
+    .neon-border-pina { border: 2px solid #FFFB7D; box-shadow: 0 0 25px rgba(255, 251, 125, 0.3); }
+    .neon-border-kiwi { border: 2px solid #00FF94; box-shadow: 0 0 25px rgba(0, 255, 148, 0.3); }
+    .neon-border-limon { border: 2px solid #A4FF00; box-shadow: 0 0 25px rgba(164, 255, 0, 0.3); }
+    .neon-border-uva { border: 2px solid #7928CA; box-shadow: 0 0 25px rgba(121, 40, 202, 0.3); }
+    .neon-border-vinotinto { border: 2px solid #720026; box-shadow: 0 0 25px rgba(114, 0, 38, 0.3); }
+    .neon-border-cian { border: 2px solid #00DFD8; box-shadow: 0 0 25px rgba(0, 223, 216, 0.3); }
+    .neon-border-magenta { border: 2px solid #FF0080; box-shadow: 0 0 25px rgba(255, 0, 128, 0.3); }
+
+    /* Custom Textures */
+    .tex-matrix-gold {
+      background-image: linear-gradient(rgba(255, 251, 125, 0.03) 1px, transparent 1px);
+      background-size: 100% 4px;
     }
 
-    .hd-noise {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      opacity: 0.03;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/baseFilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    /* Slide Transition for Components */
+    .section-enter {
+      animation: slide-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .glass-morphism { 
-      background: rgba(15, 23, 42, 0.4); 
-      backdrop-filter: blur(32px); 
-      -webkit-backdrop-filter: blur(32px);
-      border: 1px solid rgba(255, 255, 255, 0.08); 
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    }
-
-    .text-glow {
-      text-shadow: 0 0 20px rgba(0, 223, 216, 0.3);
-    }
-
-    .gradient-text-vibrant {
-      background: linear-gradient(135deg, #007CF0 0%, #00DFD8 50%, #FF0080 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-size: 200% auto;
-      animation: gradient-xy 5s linear infinite;
-    }
-
-    .border-glow-hover:hover {
-      border-color: rgba(0, 223, 216, 0.5);
-      box-shadow: 0 0 30px rgba(0, 223, 216, 0.2);
-    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #00DFD8; border-radius: 10px; }
   </style>
-  <script type="importmap">
-  {
-    "imports": {
-      "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-      "react/": "https://esm.sh/react@^19.2.3/",
-      "react": "https://esm.sh/react@^19.2.3",
-      "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
-      "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
-    }
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
   }
-  </script>
+}
+</script>
 </head>
-<body class="relative min-h-screen">
-  <div class="hd-bg">
-    <div class="hd-mesh"></div>
-    <div class="hd-noise"></div>
-  </div>
-  <div class="scanline"></div>
+<body>
   <div id="root"></div>
+
+  <script>
+    // Handle scroll reveals
+    window.addEventListener('scroll', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach(reveal => {
+        const windowHeight = window.innerHeight;
+        const revealTop = reveal.getBoundingClientRect().top;
+        const revealPoint = 150;
+        if (revealTop < windowHeight - revealPoint) {
+          reveal.classList.add('active');
+        }
+      });
+    });
+  </script>
 </body>
 </html>

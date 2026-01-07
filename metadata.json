@@ -1,11 +1,12 @@
 {
-  "name": "Johnatan Digital Architect",
-  "short_name": "JV Digital",
-  "description": "High Performance Software Engineering & Growth Ecosytems by Johnatan Vallejo.",
+  "name": "Nexus Sales Architect Pro",
+  "short_name": "Nexus Pro",
+  "description": "Enterprise Growth Ecosystem & AI Solutions by Johnatan Vallejo Marulanda.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#020617",
   "theme_color": "#020617",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/3665/3665923.png",

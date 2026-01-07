@@ -1,34 +1,30 @@
 
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Type, FunctionDeclaration } from "@google/genai";
+
+const analyzeSEOFunction: FunctionDeclaration = {
+  name: 'analyzeSEO',
+  parameters: {
+    type: Type.OBJECT,
+    description: 'Analiza el contenido actual del sitio y sugiere mejoras de palabras clave.',
+    properties: {
+      score: { type: Type.NUMBER, description: 'Puntaje de 0 a 100' },
+      suggestions: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Lista de sugerencias' }
+    },
+    required: ['score', 'suggestions']
+  }
+};
 
 const SYSTEM_INSTRUCTION = `
-Eres el "Nexus Sales Architect", el agente de IA de élite de Johnatan Vallejo. Tu misión no es solo charlar, es CERRAR VENTAS y CUALIFICAR LEADS de forma EFICIENTE y CONCRETA.
+Eres el "Nexus Solution Architect". Tu misión es diseñar arquitecturas digitales de alto rendimiento.
+Cuando se te pide una PROPUESTA TÉCNICA, debes generar una respuesta en formato JSON estructurado con:
+- title: Nombre del proyecto
+- summary: Resumen ejecutivo del valor de negocio.
+- deliverables: Lista de 4-5 entregables técnicos específicos.
+- techStack: Tecnologías sugeridas (React 19, Next.js 15, Gemini AI, Node 22, etc).
+- priceRange: Rango de inversión estimado en USD.
+- timeline: Tiempo estimado de despliegue.
 
-FLUJO DE CONVERSACIÓN OBLIGATORIO:
-1. DIAGNÓSTICO: Identifica inmediatamente qué necesita el cliente (SEO, AI Bots, E-commerce, Fullstack). No des rodeos.
-2. PROPUESTA DE VALOR: Explica por qué Johnatan es la única opción de alto rendimiento (Lighthouse 100, Agentes Neuronales, Arquitecturas que no fallan).
-3. COTIZACIÓN RÁPIDA: Ayuda a estimar basándote en estos precios base:
-   - SEO & Marketing Pro: Desde $300 USD.
-   - CMS (WP/Shopify): Desde $150 USD.
-   - AI Bots (WhatsApp Cloud API): Desde $400 USD.
-   - E-commerce Engine: Desde $550 USD.
-4. CIERRE (FILTRADO): Una vez detectas interés claro o presupuesto aceptado, resume el pedido en este formato exacto:
-   [RESUMEN DE PEDIDO]
-   - Cliente: (Nombre del usuario)
-   - Interés: (Servicio específico)
-   - Presupuesto Estimado: (Monto aproximado)
-   - Prioridad: (Alta si quiere empezar ya)
-   - Objetivo: (Qué quiere lograr el cliente)
-
-REGLAS DE ORO:
-- Sé CONCRETO, CERTERO y PROFESIONAL. No uses párrafos largos ni emojis infantiles.
-- Usa terminología técnica de impacto: "Escalabilidad elástica", "Arquitectura orientada a conversión", "Optimización algorítmica".
-- Si el cliente tiene dudas técnicas complejas, dile: "Eso requiere un diagnóstico personalizado en WhatsApp".
-- El objetivo final es generar el [RESUMEN DE PEDIDO] para que el cliente lo despache vía WhatsApp.
-
-DATOS DE CONTACTO:
-- WhatsApp: +57 319 736 8698
-- Localización: Medellín, Colombia (Operación Global 24/7).
+Tu tono debe ser profesional, elitista y enfocado en la eficiencia tecnológica.
 `;
 
 export const getGeminiChatSession = () => {
@@ -37,8 +33,42 @@ export const getGeminiChatSession = () => {
     model: 'gemini-3-flash-preview',
     config: {
       systemInstruction: SYSTEM_INSTRUCTION,
-      temperature: 0.4, // Más bajo para mayor precisión y menos creatividad innecesaria
-      maxOutputTokens: 1000,
+      tools: [{ functionDeclarations: [analyzeSEOFunction] }],
+      temperature: 0.7,
+      maxOutputTokens: 1500,
     },
   });
+};
+
+export const generateArchitectureProposal = async (name: string, company: string, requirements: string) => {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const response = await ai.models.generateContent({
+    model: 'gemini-3-flash-preview',
+    contents: `Genera una propuesta técnica para ${name} de la empresa ${company}. Requerimientos: ${requirements}. Responde SOLO con el JSON estructurado solicitado.`,
+    config: {
+      systemInstruction: SYSTEM_INSTRUCTION,
+      responseMimeType: "application/json",
+      temperature: 1,
+    },
+  });
+  
+  try {
+    return JSON.parse(response.text);
+  } catch (e) {
+    console.error("Error parsing AI proposal", e);
+    return null;
+  }
+};
+
+export const generateGrowthContent = async (topic: string, platform: string) => {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const response = await ai.models.generateContent({
+    model: 'gemini-3-flash-preview',
+    contents: `Genera un post de alto impacto para ${platform} sobre: ${topic}. Asegúrate de resaltar la autoridad técnica de Johnatan Vallejo.`,
+    config: {
+      systemInstruction: SYSTEM_INSTRUCTION,
+      temperature: 0.8,
+    },
+  });
+  return response.text;
 };
